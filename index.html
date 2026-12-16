@@ -1,959 +1,1445 @@
 <!DOCTYPE html>
-<html lang="fr" class="h-full">
+<html lang="fr" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Le Lexique Élégant - Mots Rares & Sophistiqués</title>
-    <!-- Tailwind CSS -->
+    <title>VYPN Studio — Navigation Chiffrée & Profils Vidéo</title>
+    <!-- Chargement de Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: Playfair Display (Serif), Inter (Sans-serif), Fira Code (Phonetics) -->
+    <!-- Police Plus Jakarta Sans, Inter et JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Icônes Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
-                    colors: {
-                        cream: '#FDFBF7',
-                        paper: '#F7F4EC',
-                        cardBg: '#FFFDF9',
-                        ink: '#1C1917',
-                        inkLight: '#57534E',
-                        gold: '#B45309',
-                        goldLight: '#F59E0B',
-                        burgundy: '#7F1D1D',
-                        borderPaper: '#E7E2D5'
-                    },
                     fontFamily: {
-                        serif: ['Playfair Display', 'serif'],
                         sans: ['Inter', 'sans-serif'],
-                        mono: ['Fira Code', 'monospace']
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
                     },
-                    boxShadow: {
-                        card: '0 10px 30px -5px rgba(28, 25, 23, 0.08), 0 4px 6px -2px rgba(28, 25, 23, 0.03)',
-                        cardHover: '0 20px 40px -10px rgba(28, 25, 23, 0.12), 0 8px 10px -4px rgba(28, 25, 23, 0.05)',
-                        innerPaper: 'inset 0 2px 4px 0 rgba(0, 0, 0, 0.03)'
+                    colors: {
+                        obsidian: {
+                            850: '#131629',
+                            900: '#0b0d18',
+                            950: '#06070e',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 10s linear infinite',
+                        'ripple': 'ripple 2.5s infinite cubic-bezier(0.2, 0.8, 0.2, 1)',
+                    },
+                    keyframes: {
+                        ripple: {
+                            '0%': { transform: 'scale(0.85)', opacity: '0.75' },
+                            '100%': { transform: 'scale(1.65)', opacity: '0' },
+                        }
                     }
                 }
             }
         }
     </script>
     <style>
-        /* Modern Scrollbar styling */
+        /* Personnalisation des barres de défilement style VYPN */
         ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
+            width: 5px;
+            height: 5px;
         }
         ::-webkit-scrollbar-track {
-            background: #F7F4EC;
+            background: #06070e;
         }
         ::-webkit-scrollbar-thumb {
-            background: #D6CEBE;
+            background: #242947;
             border-radius: 9999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #B45309;
+            background: #3b4475;
         }
 
-        /* Flipping / Card Transition Animation */
-        .card-animate {
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        /* Lueur signature VYPN */
+        .vypn-glow {
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.28), inset 0 0 15px rgba(56, 189, 248, 0.15);
         }
-        .card-enter {
-            opacity: 0;
-            transform: translateY(16px) scale(0.98);
-        }
-        .card-active {
-            opacity: 1;
-            transform: translateY(0) scale(1);
+        .vypn-glow-off {
+            box-shadow: 0 0 25px rgba(244, 63, 94, 0.2);
         }
 
-        /* Subtle paper texture overlay pattern */
-        .bg-paper-texture {
-            background-color: #FDFBF7;
-            background-image: radial-gradient(#E7E2D5 0.75px, transparent 0.75px);
-            background-size: 16px 16px;
+        /* Trame radiale et points lumineux */
+        .bg-vypn-mesh {
+            background-color: #06070e;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.08) 0%, transparent 45%),
+                radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 24px 24px;
         }
     </style>
 </head>
-<body class="bg-paper-texture text-ink font-sans min-h-full flex flex-col justify-between selection:bg-gold/20 selection:text-gold">
+<body class="bg-obsidian-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col overflow-x-hidden selection:bg-indigo-500/30 selection:text-indigo-200">
 
-    <!-- Header Navigation -->
-    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-borderPaper transition-all">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
-            <!-- Brand Logo -->
+    <!-- Conteneur de notification (Toast) -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- BARRE SUPÉRIEURE STYLE VYPN -->
+    <header class="bg-obsidian-900/90 border-b border-indigo-500/15 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-40 backdrop-blur-xl">
+        <!-- Marque VYPN -->
+        <div class="flex items-center gap-3">
+            <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl bg-obsidian-850 hover:bg-indigo-950/60 text-indigo-300 border border-indigo-500/20 transition" title="Panneau VYPN">
+                <i data-lucide="radio" class="w-5 h-5"></i>
+            </button>
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-ink text-cream flex items-center justify-center font-serif text-2xl font-bold shadow-md">
-                    L
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-sky-400 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                    <span class="font-display font-extrabold text-white text-lg tracking-tighter">V</span>
                 </div>
                 <div>
-                    <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-ink leading-none">
-                        Le Lexique <span class="text-gold italic font-normal">Rare</span>
-                    </h1>
-                    <p class="text-xs text-inkLight tracking-widest uppercase font-medium mt-1">Dictionnaire Érudit</p>
+                    <div class="flex items-center gap-2">
+                        <span class="font-display font-extrabold text-base tracking-tight text-white">VYPN<span class="text-sky-400 font-semibold">.studio</span></span>
+                        <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">Stealth WireGuard</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 hidden sm:block">Navigation Furtive & Intelligence Créateur</p>
                 </div>
             </div>
+        </div>
 
-            <!-- Nav Tabs -->
-            <nav class="flex items-center bg-paper p-1 rounded-xl border border-borderPaper shadow-innerPaper">
-                <button id="nav-explore" onclick="switchTab('explore')" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-ink bg-cardBg shadow-sm">
-                    <i class="fa-solid font-normal fa-compass mr-1.5 text-gold">="></i>Explorer
+        <!-- Télémétrie VYPN en direct -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs">
+            <!-- Badge état connexion -->
+            <div id="header-status-badge" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 font-medium">
+                <span id="header-status-dot" class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+                <span id="header-status-text">VYPN CONNECTÉ</span>
+            </div>
+
+            <!-- IP Masquée -->
+            <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-obsidian-850 border border-indigo-500/15">
+                <i data-lucide="globe" class="w-3.5 h-3.5 text-sky-400"></i>
+                <span class="text-slate-400">IP Masquée :</span>
+                <span id="header-ip" class="font-mono font-semibold text-white">185.220.101.42</span>
+                <button onclick="copyText(document.getElementById('header-ip').textContent, 'Adresse IP VYPN copiée')" class="text-slate-400 hover:text-sky-400 transition ml-1" title="Copier l'IP">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                 </button>
-                <button id="nav-favorites" onclick="switchTab('favorites')" class="px-4 py-2 rounded-lg text-sm font-medium text-inkLight hover:text-ink transition-all duration-200 relative">
-                    <i class="fa-solid fa-bookmark mr-1.5 text-gold"></i>Favoris
-                    <span id="fav-badge" class="ml-1.5 px-1.5 py-0.5 text-xs bg-burgundy text-white rounded-full font-sans font-bold transition-all">0</span>
-                </button>
-                <button id="nav-dictionary" onclick="switchTab('dictionary')" class="px-4 py-2 rounded-lg text-sm font-medium text-inkLight hover:text-ink transition-all duration-200">
-                    <i class="fa-solid fa-book-open mr-1.5 text-gold"></i>Index
-                </button>
-            </nav>
+            </div>
+
+            <!-- Protocole & Obfuscation -->
+            <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-obsidian-850 border border-indigo-500/15">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-violet-400"></i>
+                <span class="font-mono text-slate-300">ChaCha20-Poly1305 • Double-Hop</span>
+            </div>
+
+            <!-- Traceurs neutralisés -->
+            <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-obsidian-850 border border-indigo-500/15">
+                <i data-lucide="shield-ban" class="w-3.5 h-3.5 text-indigo-400"></i>
+                <span class="text-slate-400 hidden sm:inline">Pisteurs bloqués :</span>
+                <span id="blocked-count" class="font-mono font-semibold text-indigo-300">142</span>
+            </div>
         </div>
     </header>
 
-    <!-- Main Container -->
-    <main class="max-w-4xl mx-auto w-full px-4 sm:px-6 py-8 flex-grow flex flex-col justify-center">
-        
-        <!-- SECTION 1: EXPLORER / FLASHCARD GENERATOR -->
-        <section id="section-explore" class="space-y-6">
-            <!-- Top Controls -->
-            <div class="flex flex-wrap items-center justify-between gap-4 bg-cardBg p-4 rounded-2xl border border-borderPaper shadow-sm">
-                <div class="flex items-center gap-2">
-                    <span class="text-xs uppercase font-semibold text-inkLight tracking-wider">Total en base :</span>
-                    <span id="total-count-badge" class="px-2.5 py-0.5 rounded-full bg-paper font-mono text-xs font-bold text-gold border border-borderPaper">0 mots</span>
-                </div>
-                
-                <div class="flex items-center gap-2">
-                    <button onclick="openAddWordModal()" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-paper hover:bg-borderPaper/50 border border-borderPaper text-ink transition flex items-center gap-2">
-                        <i class="fa-solid fa-plus text-gold"></i> Ajouter un mot
-                    </button>
-                    <button id="btn-speak-main" onclick="speakCurrentWord()" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-paper hover:bg-borderPaper/50 border border-borderPaper text-ink transition flex items-center gap-2">
-                        <i class="fa-solid fa-volume-high text-gold"></i> Écouter
-                    </button>
-                </div>
-            </div>
+    <!-- CORPS PRINCIPAL (3 COLONNES) -->
+    <div class="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
 
-            <!-- MAIN FLASHCARD -->
-            <div class="relative group">
-                <div id="flashcard" class="card-animate card-active bg-cardBg border-2 border-borderPaper rounded-3xl p-6 sm:p-10 shadow-card relative overflow-hidden flex flex-col justify-between min-h-[420px]">
+        <!-- =========================================================
+             COLONNE GAUCHE : CONTRÔLE VYPN, RADAR & NŒUDS MONDIAUX
+             ========================================================= -->
+        <aside id="vpn-sidebar" class="w-full lg:w-80 bg-obsidian-900 border-b lg:border-b-0 lg:border-r border-indigo-500/15 flex flex-col justify-between shrink-0 transition-all duration-300 z-30">
+            <div class="p-4 space-y-4 overflow-y-auto max-h-[calc(100vh-64px)]">
+                
+                <!-- Module Central VYPN avec anneaux radar -->
+                <div class="bg-gradient-to-b from-obsidian-850 to-obsidian-950 rounded-3xl p-5 border border-indigo-500/20 flex flex-col items-center text-center relative overflow-hidden">
+                    <div id="vpn-glow-bg" class="absolute inset-0 bg-indigo-500/5 transition-colors duration-500 pointer-events-none"></div>
                     
-                    <!-- Decorative corner watermark / emblem -->
-                    <div class="absolute -top-12 -right-12 w-40 h-40 bg-gold/5 rounded-full blur-2xl pointer-events-none"></div>
-                    <div class="absolute top-6 right-6 flex items-center gap-3 z-10">
-                        <button id="btn-fav-toggle" onclick="toggleFavoriteCurrent()" title="Ajouter aux favoris" class="w-12 h-12 rounded-2xl bg-paper border border-borderPaper flex items-center justify-center text-inkLight hover:text-burgundy transition-all duration-300 hover:scale-110 shadow-sm">
-                            <i id="fav-icon" class="fa-regular fa-bookmark text-xl"></i>
+                    <!-- Bouton Radar VYPN -->
+                    <div class="relative flex items-center justify-center my-2">
+                        <div id="vpn-ripple" class="absolute w-24 h-24 rounded-full border border-sky-400/40 animate-ripple pointer-events-none"></div>
+                        <button id="vpn-power-btn" onclick="toggleVPN()" class="relative group w-24 h-24 rounded-full bg-gradient-to-tr from-indigo-600 to-sky-500 p-[2px] vypn-glow hover:scale-105 active:scale-95 transition-all duration-300">
+                            <div class="w-full h-full rounded-full bg-obsidian-950 flex flex-col items-center justify-center">
+                                <div id="vpn-ring" class="absolute inset-1.5 rounded-full border border-dashed border-sky-400/40 animate-spin-slow"></div>
+                                <i data-lucide="power" id="vpn-power-icon" class="w-8 h-8 text-sky-400 transition-colors"></i>
+                                <span id="vpn-btn-label" class="text-[9px] font-mono uppercase tracking-widest text-sky-300 mt-1">ACTIF</span>
+                            </div>
                         </button>
                     </div>
 
-                    <!-- Card Header Info -->
-                    <div>
-                        <!-- Word Category Tag -->
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-paper border border-borderPaper text-xs font-medium text-inkLight mb-6">
-                            <span class="w-2 h-2 rounded-full bg-gold"></span>
-                            <span id="card-gram" class="capitalize font-serif italic text-sm">nom masculin</span>
+                    <h2 id="vpn-main-status" class="font-display font-bold text-base text-white mt-2">Bouclier VYPN Actif</h2>
+                    <p id="vpn-sub-status" class="text-xs text-sky-400 font-mono mt-0.5">Paris #FR-04 • 14 ms</p>
+
+                    <!-- Fonctions furtives VYPN -->
+                    <div class="grid grid-cols-2 gap-2 w-full mt-4 pt-3.5 border-t border-indigo-500/15 text-xs">
+                        <label class="flex items-center justify-between bg-obsidian-900/90 px-3 py-2 rounded-xl border border-indigo-500/15 cursor-pointer hover:border-indigo-500/40 transition">
+                            <span class="text-slate-300 font-medium">Kill Switch</span>
+                            <input type="checkbox" id="killswitch-toggle" checked onchange="notifyToggle('Kill Switch VYPN', this.checked)" class="accent-sky-400 w-3.5 h-3.5 rounded">
+                        </label>
+                        <label class="flex items-center justify-between bg-obsidian-900/90 px-3 py-2 rounded-xl border border-indigo-500/15 cursor-pointer hover:border-indigo-500/40 transition">
+                            <span class="text-slate-300 font-medium">Mode Furtif</span>
+                            <input type="checkbox" id="adblock-toggle" checked onchange="notifyToggle('Obfuscation Furtive & Anti-Pubs', this.checked)" class="accent-sky-400 w-3.5 h-3.5 rounded">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Bande Passante Chiffrée -->
+                <div class="bg-obsidian-950/90 rounded-2xl p-3.5 border border-indigo-500/15">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                            <i data-lucide="activity" class="w-3.5 h-3.5 text-sky-400"></i>
+                            Débit Tunnel VYPN
+                        </span>
+                        <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-300">10 Gbps Node</span>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-2 mb-2.5">
+                        <div class="bg-obsidian-900 rounded-xl p-2 border border-indigo-500/10">
+                            <div class="text-[10px] text-slate-400 flex items-center gap-1">
+                                <i data-lucide="arrow-down" class="w-3 h-3 text-sky-400"></i> Réception
+                            </div>
+                            <div id="speed-down" class="font-mono text-sm font-bold text-sky-400 mt-0.5">84.2 Mbps</div>
                         </div>
-
-                        <!-- Word Main Display -->
-                        <h2 id="card-word" class="font-serif text-4xl sm:text-6xl font-black tracking-tight text-burgundy mb-3 leading-none">
-                            AGÉLASTE
-                        </h2>
-
-                        <!-- Phonetic IPA Transcription -->
-                        <div class="flex items-center gap-3 mb-8">
-                            <span id="card-phonetic" class="font-mono text-base sm:text-lg text-inkLight bg-paper/80 px-3 py-1 rounded-lg border border-borderPaper">
-                                / a.ʒə.last /
-                            </span>
-                            <button onclick="speakCurrentWord()" class="text-inkLight hover:text-gold transition text-sm p-1.5" title="Prononcer">
-                                <i class="fa-solid fa-volume-high"></i>
-                            </button>
-                        </div>
-
-                        <hr class="border-borderPaper/70 mb-8">
-
-                        <!-- Word Definition -->
-                        <div class="space-y-3">
-                            <h3 class="text-xs uppercase font-bold tracking-widest text-gold">Définition & Sens</h3>
-                            <p id="card-definition" class="text-lg sm:text-xl text-ink leading-relaxed font-sans font-normal">
-                                Une personne agélaste est quelqu'un qui n'a aucun humour. C'est une personne très sérieuse, qui ne rit jamais, même face à des situations amusantes.
-                            </p>
+                        <div class="bg-obsidian-900 rounded-xl p-2 border border-indigo-500/10">
+                            <div class="text-[10px] text-slate-400 flex items-center gap-1">
+                                <i data-lucide="arrow-up" class="w-3 h-3 text-violet-400"></i> Envoi
+                            </div>
+                            <div id="speed-up" class="font-mono text-sm font-bold text-violet-400 mt-0.5">29.6 Mbps</div>
                         </div>
                     </div>
 
-                    <!-- Word Usage Example -->
-                    <div class="mt-8 pt-6 border-t border-borderPaper/50 bg-paper/50 -mx-6 -mb-6 sm:-mx-10 sm:-mb-10 p-6 sm:p-8 rounded-b-3xl">
-                        <h4 class="text-xs uppercase font-bold tracking-widest text-inkLight mb-2 flex items-center gap-1.5">
-                            <i class="fa-solid fa-quote-left text-gold/70"></i> Exemple d'usage en contexte
+                    <div class="w-full h-16 bg-obsidian-900 rounded-xl overflow-hidden border border-indigo-500/10 relative">
+                        <canvas id="traffic-canvas" class="w-full h-full block"></canvas>
+                    </div>
+                </div>
+
+                <!-- Liste des Emplacements VYPN -->
+                <div>
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Emplacements VYPN</h3>
+                        <button onclick="pingAllServers()" class="text-[11px] text-sky-400 hover:text-sky-300 flex items-center gap-1 transition">
+                            <i data-lucide="refresh-cw" class="w-3 h-3"></i> Ping Auto
+                        </button>
+                    </div>
+                    <div id="server-list" class="space-y-1.5">
+                        <!-- Injecté via JS -->
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- =========================================================
+             COLONNE CENTRALE : NAVIGATEUR WEB FURTIF VYPN
+             ========================================================= -->
+        <main class="flex-1 flex flex-col bg-vypn-mesh min-w-0">
+            
+            <!-- Barre d'onglets -->
+            <div class="bg-obsidian-900/85 border-b border-indigo-500/15 px-2 pt-2 flex items-center gap-1.5 overflow-x-auto">
+                <div id="browser-tabs" class="flex items-center gap-1.5">
+                    <!-- Onglets générés en JS -->
+                </div>
+                <button onclick="addNewTab()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-indigo-950/60 transition shrink-0" title="Nouvel onglet privé">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Barre d'adresse & Contrôles -->
+            <div class="bg-obsidian-900/95 border-b border-indigo-500/15 p-2.5 flex flex-wrap sm:flex-nowrap items-center gap-2">
+                <div class="flex items-center gap-1">
+                    <button onclick="browserBack()" class="p-2 rounded-xl bg-obsidian-850 hover:bg-indigo-950/60 text-slate-300 border border-indigo-500/15 transition" title="Précédent">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="browserForward()" class="p-2 rounded-xl bg-obsidian-850 hover:bg-indigo-950/60 text-slate-300 border border-indigo-500/15 transition" title="Suivant">
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="reloadPage()" class="p-2 rounded-xl bg-obsidian-850 hover:bg-indigo-950/60 text-slate-300 border border-indigo-500/15 transition" title="Actualiser">
+                        <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Omnibox URL -->
+                <form onsubmit="handleNavigate(event)" class="flex-1 flex items-center bg-obsidian-950 border border-indigo-500/25 focus-within:border-sky-400 rounded-xl px-3 py-1.5 gap-2 shadow-inner min-w-[200px]">
+                    <span id="url-lock-icon" class="text-sky-400 shrink-0" title="Tunnel VYPN Chiffré">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    </span>
+                    <input 
+                        type="text" 
+                        id="url-input" 
+                        value="https://streamhub.tv/watch?v=cyber-sec-2026"
+                        placeholder="URL vidéo, chaîne créateur ou recherche privée VYPN..." 
+                        class="w-full bg-transparent text-sm text-slate-100 placeholder-slate-500 focus:outline-none font-mono"
+                    >
+                    <button type="button" onclick="sendCurrentUrlToAnalyzer()" class="hidden md:flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-200 hover:bg-indigo-500/30 border border-indigo-400/30 transition shrink-0" title="Extraire les infos de l'auteur et de la vidéo">
+                        <i data-lucide="user-search" class="w-3.5 h-3.5 text-sky-400"></i> Infos Auteur
+                    </button>
+                    <button type="submit" class="px-3.5 py-1 rounded-lg bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-500 hover:to-sky-400 text-white text-xs font-semibold transition shrink-0 shadow-md shadow-indigo-500/20">
+                        Naviguer
+                    </button>
+                </form>
+
+                <!-- Bouton Mobile Panneau Auteur -->
+                <button onclick="toggleAnalyzerMobile()" class="xl:hidden p-2 rounded-xl bg-indigo-600/20 border border-indigo-500/40 text-indigo-200 hover:bg-indigo-600/30 flex items-center gap-1.5 text-xs font-medium shrink-0">
+                    <i data-lucide="video" class="w-4 h-4 text-sky-400"></i>
+                    <span>Auteur & Vidéo</span>
+                </button>
+            </div>
+
+            <!-- Raccourcis rapides -->
+            <div class="bg-obsidian-900/60 border-b border-indigo-500/10 px-3 py-1.5 flex items-center gap-2 overflow-x-auto text-xs">
+                <span class="text-slate-500 font-medium shrink-0">Flux VYPN :</span>
+                <button onclick="loadPresetPage('video_demo')" class="px-2.5 py-1 rounded-lg bg-obsidian-850 hover:bg-indigo-950/70 text-sky-300 border border-indigo-500/20 flex items-center gap-1.5 shrink-0 transition">
+                    <i data-lucide="play-circle" class="w-3.5 h-3.5"></i> CyberSec FR : Architecture Zero-Trust
+                </button>
+                <button onclick="loadPresetPage('video_ai')" class="px-2.5 py-1 rounded-lg bg-obsidian-850 hover:bg-indigo-950/70 text-indigo-300 border border-indigo-500/20 flex items-center gap-1.5 shrink-0 transition">
+                    <i data-lucide="cpu" class="w-3.5 h-3.5"></i> TechVision Lab : Modèles IA Locaux
+                </button>
+                <button onclick="loadPresetPage('ip_check')" class="px-2.5 py-1 rounded-lg bg-obsidian-850 hover:bg-indigo-950/70 text-emerald-300 border border-indigo-500/20 flex items-center gap-1.5 shrink-0 transition">
+                    <i data-lucide="fingerprint" class="w-3.5 h-3.5"></i> Vérification IP & DNS
+                </button>
+                <button onclick="loadPresetPage('history')" class="px-2.5 py-1 rounded-lg bg-obsidian-850 hover:bg-indigo-950/70 text-slate-300 border border-indigo-500/20 flex items-center gap-1.5 shrink-0 transition">
+                    <i data-lucide="history" class="w-3.5 h-3.5"></i> Journal Éphémère
+                </button>
+            </div>
+
+            <!-- ZONE D'AFFICHAGE DU NAVIGATEUR -->
+            <div id="browser-viewport" class="flex-1 overflow-y-auto p-4 sm:p-6">
+                <!-- Contenu injecté par JS -->
+            </div>
+        </main>
+
+        <!-- =========================================================
+             COLONNE DROITE : FICHE AUTEUR VIDÉO & MÉTADONNÉES COMPLÈTES
+             ========================================================= -->
+        <aside id="analyzer-panel" class="w-full xl:w-[435px] bg-obsidian-900 border-t xl:border-t-0 xl:border-l border-indigo-500/15 flex flex-col shrink-0 z-30">
+            
+            <!-- En-tête du Module Auteur & Vidéo -->
+            <div class="p-4 border-b border-indigo-500/15 bg-obsidian-900/95">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500/25 to-sky-500/25 border border-indigo-400/30 flex items-center justify-center text-sky-400">
+                            <i data-lucide="user-check" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-display font-bold text-sm text-white">Auteur de Vidéo & Infos</h2>
+                            <p class="text-[11px] text-slate-400">Identité du créateur, contacts & chapitres</p>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30">VYPN Lens</span>
+                </div>
+
+                <!-- Recherche directe d'un auteur ou collage d'URL vidéo -->
+                <form onsubmit="analyzeVideoInput(event)" class="flex gap-2">
+                    <div class="relative flex-1">
+                        <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                        <input 
+                            type="text" 
+                            id="video-query-input" 
+                            placeholder="Nom de l'auteur ou lien de la vidéo..." 
+                            class="w-full bg-obsidian-950 border border-indigo-500/25 focus:border-sky-400 rounded-xl pl-8 pr-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none"
+                        >
+                    </div>
+                    <button type="submit" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-500 hover:to-sky-400 text-white text-xs font-semibold transition flex items-center gap-1.5 shrink-0 shadow-lg shadow-indigo-600/20">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Analyser
+                    </button>
+                </form>
+
+                <!-- Créateurs rapides -->
+                <div class="flex items-center gap-1.5 mt-2.5 overflow-x-auto pb-1">
+                    <span class="text-[10px] text-slate-500 shrink-0">Auteurs :</span>
+                    <button onclick="selectVideoProfile('cyber_fr')" class="text-[11px] px-2.5 py-0.5 rounded-lg bg-obsidian-850 hover:bg-indigo-950/80 text-slate-300 border border-indigo-500/20 shrink-0 transition">CyberSec FR</button>
+                    <button onclick="selectVideoProfile('tech_vision')" class="text-[11px] px-2.5 py-0.5 rounded-lg bg-obsidian-850 hover:bg-indigo-950/80 text-slate-300 border border-indigo-500/20 shrink-0 transition">TechVision Lab</button>
+                    <button onclick="selectVideoProfile('docu_monde')" class="text-[11px] px-2.5 py-0.5 rounded-lg bg-obsidian-850 hover:bg-indigo-950/80 text-slate-300 border border-indigo-500/20 shrink-0 transition">Atlas Géopolitique</button>
+                </div>
+            </div>
+
+            <!-- Contenu Défilant : Fiche Auteur & Vidéo -->
+            <div id="analyzer-content" class="flex-1 overflow-y-auto p-4 space-y-4 max-h-[calc(100vh-195px)]">
+                
+                <!-- 1. CARTE IDENTITÉ COMPLÈTE DE L'AUTEUR -->
+                <div class="bg-obsidian-950 rounded-2xl p-4 border border-indigo-500/20 relative overflow-hidden">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div id="author-avatar" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-sky-400 flex items-center justify-center font-display font-bold text-lg text-white shadow-md shrink-0">
+                                CS
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-1.5">
+                                    <h3 id="author-name" class="font-display font-bold text-sm text-white">CyberSec France</h3>
+                                    <i data-lucide="badge-check" class="w-4 h-4 text-sky-400" title="Auteur Vérifié"></i>
+                                </div>
+                                <p id="author-handle" class="text-xs font-mono text-slate-400">@CyberSecFR • ID: UC98x_SecFR</p>
+                                <div class="flex items-center gap-2 mt-1 text-[11px] text-slate-400">
+                                    <span id="author-country" class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3 text-sky-400"></i> France (Lyon)</span>
+                                    <span>•</span>
+                                    <span id="author-joined">Depuis 2019</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="copyAuthorSummary()" class="p-2 rounded-xl bg-obsidian-900 hover:bg-indigo-950/70 text-slate-300 border border-indigo-500/20 transition" title="Copier toutes les infos de l'auteur">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Biographie de l'auteur -->
+                    <p id="author-bio" class="text-xs text-slate-300 mt-3 leading-relaxed bg-obsidian-900/90 p-3 rounded-xl border border-indigo-500/15">
+                        Ingénieur en sécurité offensive et analyste réseau. Vulgarisation sur la protection des données, les tunnels chiffrés et l'architecture Zero-Trust.
+                    </p>
+
+                    <!-- Indicateurs de la chaîne -->
+                    <div class="grid grid-cols-3 gap-2 mt-3">
+                        <div class="bg-obsidian-900 p-2.5 rounded-xl border border-indigo-500/15 text-center">
+                            <div id="stat-subs" class="font-display font-bold text-sm text-white">482 K</div>
+                            <div class="text-[10px] text-slate-400 uppercase tracking-wide mt-0.5">Abonnés</div>
+                        </div>
+                        <div class="bg-obsidian-900 p-2.5 rounded-xl border border-indigo-500/15 text-center">
+                            <div id="stat-views" class="font-display font-bold text-sm text-sky-400">34.8 M</div>
+                            <div class="text-[10px] text-slate-400 uppercase tracking-wide mt-0.5">Vues Totales</div>
+                        </div>
+                        <div class="bg-obsidian-900 p-2.5 rounded-xl border border-indigo-500/15 text-center">
+                            <div id="stat-freq" class="font-display font-bold text-sm text-violet-400">2 / sem</div>
+                            <div class="text-[10px] text-slate-400 uppercase tracking-wide mt-0.5">Publication</div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Pro & Réseaux Sociaux de l'auteur -->
+                    <div class="mt-3 pt-3 border-t border-indigo-500/15 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <button onclick="copyText(document.getElementById('author-contact').textContent.trim(), 'Email de l’auteur copié')" id="author-contact" class="font-mono text-[11px] text-sky-300 hover:text-sky-200 flex items-center gap-1.5 transition" title="Cliquer pour copier l'email">
+                            <i data-lucide="mail" class="w-3.5 h-3.5"></i> contact@cybersec-fr.io
+                        </button>
+                        <div id="author-socials" class="flex items-center gap-1.5">
+                            <!-- Réseaux injectés -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. INFORMATIONS & STRUCTURE DE LA VIDÉO -->
+                <div class="bg-obsidian-950 rounded-2xl p-4 border border-indigo-500/20 space-y-3">
+                    <div>
+                        <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-300 border border-indigo-400/25">Fiche Technique Vidéo</span>
+                        <h4 id="video-title" class="font-display font-bold text-sm text-white mt-1.5 leading-snug">
+                            Comment fonctionnent les VPN modernes et l'architecture Zero-Trust en 2026
                         </h4>
-                        <p id="card-example" class="font-serif italic text-inkLight text-base sm:text-lg leading-relaxed">
-                            « Malgré l'atmosphère festive du salon, le vieil érudit demeura agélaste toute la soirée. »
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-300 font-mono">
+                        <span id="video-duration" class="bg-obsidian-900 px-2.5 py-1 rounded-lg border border-indigo-500/15">⏱ 24:18</span>
+                        <span id="video-views" class="bg-obsidian-900 px-2.5 py-1 rounded-lg border border-indigo-500/15">👁 128 450 vues</span>
+                        <span id="video-date" class="bg-obsidian-900 px-2.5 py-1 rounded-lg border border-indigo-500/15">📅 12 Déc. 2026</span>
+                    </div>
+
+                    <!-- Résumé du contenu -->
+                    <div>
+                        <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Synthèse de la Vidéo</div>
+                        <p id="video-summary" class="text-xs text-slate-300 leading-relaxed">
+                            Cette vidéo décortique le fonctionnement interne du protocole WireGuard, la gestion des clés éphémères, la prévention des fuites WebRTC/DNS et l'importance de la juridiction des serveurs pour la confidentialité numérique.
                         </p>
                     </div>
-                </div>
-            </div>
 
-            <!-- Bottom Action Controls -->
-            <div class="flex items-center justify-center gap-4 pt-2">
-                <button onclick="getRandomWord()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-ink hover:bg-gold text-cream font-medium text-base shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-3 transform active:scale-95 group">
-                    <i class="fa-solid fa-shuffle transition-transform group-hover:rotate-180"></i>
-                    <span>Tirer un mot aléatoire</span>
-                </button>
-            </div>
-        </section>
-
-        <!-- SECTION 2: FAVORITES LIST -->
-        <section id="section-favorites" class="hidden space-y-6">
-            <div class="flex items-center justify-between border-b border-borderPaper pb-4">
-                <div>
-                    <h2 class="font-serif text-3xl font-bold text-ink">Mes Mots Favoris</h2>
-                    <p class="text-sm text-inkLight mt-1">Vos pépites linguistiques mémorisées et conservées.</p>
-                </div>
-                <button onclick="clearAllFavorites()" id="btn-clear-favs" class="text-xs font-semibold text-burgundy hover:text-red-700 underline px-3 py-1.5 rounded-lg hover:bg-burgundy/5 transition">
-                    Tout effacer
-                </button>
-            </div>
-
-            <!-- Empty Favorites State -->
-            <div id="fav-empty-state" class="text-center py-16 bg-cardBg rounded-3xl border border-dashed border-borderPaper p-8 space-y-4">
-                <div class="w-16 h-16 rounded-full bg-paper flex items-center justify-center mx-auto text-gold text-2xl">
-                    <i class="fa-regular fa-bookmark"></i>
-                </div>
-                <h3 class="font-serif text-xl font-bold text-ink">Aucun mot en favoris pour le moment</h3>
-                <p class="text-sm text-inkLight max-w-md mx-auto">
-                    Parcourez le dictionnaire ou utilisez le générateur aléatoire et cliquez sur l'icône de marque-page pour sauvegarder les expressions qui vous inspirent.
-                </p>
-                <button onclick="switchTab('explore')" class="px-5 py-2.5 bg-ink text-cream font-medium text-sm rounded-xl hover:bg-gold transition shadow-sm">
-                    Découvrir des mots
-                </button>
-            </div>
-
-            <!-- Favorites Grid Container -->
-            <div id="fav-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- Dynamic Favorited Cards inserted here -->
-            </div>
-        </section>
-
-        <!-- SECTION 3: FULL DICTIONARY INDEX -->
-        <section id="section-dictionary" class="hidden space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-borderPaper pb-4">
-                <div>
-                    <h2 class="font-serif text-3xl font-bold text-ink">Index Du Vocabulaire</h2>
-                    <p class="text-sm text-inkLight mt-1">Explorez l'intégralité de la collection d'expressions érudites.</p>
-                </div>
-                
-                <!-- Search Bar -->
-                <div class="relative w-full sm:w-72">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-inkLight text-sm"></i>
-                    <input type="text" id="dict-search" oninput="filterDictionary()" placeholder="Rechercher un mot..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-cardBg border border-borderPaper text-sm text-ink placeholder-inkLight/60 focus:outline-none focus:ring-2 focus:ring-gold/50 transition">
-                </div>
-            </div>
-
-            <!-- Filter Categories -->
-            <div class="flex flex-wrap items-center gap-2 text-xs font-medium" id="category-filters">
-                <button onclick="filterCategory('all')" class="cat-filter-btn px-3 py-1.5 rounded-lg bg-ink text-cream transition" data-cat="all">Tous</button>
-                <button onclick="filterCategory('nom')" class="cat-filter-btn px-3 py-1.5 rounded-lg bg-paper border border-borderPaper text-ink hover:bg-borderPaper/50 transition" data-cat="nom">Noms</button>
-                <button onclick="filterCategory('adjectif')" class="cat-filter-btn px-3 py-1.5 rounded-lg bg-paper border border-borderPaper text-ink hover:bg-borderPaper/50 transition" data-cat="adjectif">Adjectifs</button>
-            </div>
-
-            <!-- Dictionary Grid List -->
-            <div id="dict-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- Dynamic Dictionary Items -->
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="mt-12 border-t border-borderPaper bg-cream py-6 text-center text-xs text-inkLight">
-        <div class="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <p class="font-serif italic">Le Lexique Élégant — Culture & Amour de la Langue Française</p>
-            <p class="font-mono text-[11px]">Enregistrement local dans le navigateur</p>
-        </div>
-    </footer>
-
-    <!-- ADD WORD MODAL -->
-    <div id="modal-add-word" class="fixed inset-0 bg-ink/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-cardBg border border-borderPaper rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-6 relative animate-in fade-in zoom-in duration-200">
-            <button onclick="closeAddWordModal()" class="absolute top-6 right-6 text-inkLight hover:text-ink text-lg">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            
-            <div>
-                <h3 class="font-serif text-2xl font-bold text-burgundy">Ajouter un nouveau mot</h3>
-                <p class="text-xs text-inkLight mt-1">Enrichissez votre lexique personnel avec vos propres découvertes.</p>
-            </div>
-
-            <form id="form-add-word" onsubmit="handleAddNewWord(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs uppercase font-bold text-gold tracking-wider mb-1">Mot</label>
-                    <input type="text" id="input-word" required placeholder="ex: Céruléen" class="w-full px-4 py-2.5 rounded-xl bg-paper border border-borderPaper text-sm focus:outline-none focus:ring-2 focus:ring-gold">
-                </div>
-
-                <div class="grid grid-cols-2 gap-3">
+                    <!-- Chapitres -->
                     <div>
-                        <label class="block text-xs uppercase font-bold text-gold tracking-wider mb-1">Phonétique (API)</label>
-                        <input type="text" id="input-phonetic" placeholder="ex: / se.ry.le.ɛ̃ /" class="w-full px-4 py-2.5 rounded-xl bg-paper border border-borderPaper text-sm font-mono focus:outline-none focus:ring-2 focus:ring-gold">
+                        <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Chapitrage & Moments Clés</div>
+                        <div id="video-chapters" class="space-y-1">
+                            <!-- Chapitres injectés -->
+                        </div>
                     </div>
+
+                    <!-- Mots-clés -->
                     <div>
-                        <label class="block text-xs uppercase font-bold text-gold tracking-wider mb-1">Catégorie</label>
-                        <select id="input-gram" class="w-full px-4 py-2.5 rounded-xl bg-paper border border-borderPaper text-sm focus:outline-none focus:ring-2 focus:ring-gold">
-                            <option value="adjectif">Adjectif</option>
-                            <option value="nom masculin">Nom masculin</option>
-                            <option value="nom féminin">Nom féminin</option>
-                            <option value="verbe">Verbe</option>
-                            <option value="adverbe">Adverbe</option>
-                        </select>
+                        <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Tags & Thématiques</div>
+                        <div id="video-tags" class="flex flex-wrap gap-1.5">
+                            <!-- Tags injectés -->
+                        </div>
+                    </div>
+
+                    <!-- Sources & Liens de l'auteur -->
+                    <div>
+                        <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Sources & Liens de l'Auteur</div>
+                        <div id="video-resources" class="space-y-1.5">
+                            <!-- Ressources injectées -->
+                        </div>
+                    </div>
+
+                    <!-- Qualités disponibles -->
+                    <div class="pt-2 border-t border-indigo-500/15">
+                        <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Flux Détectés</div>
+                        <div id="video-formats" class="grid grid-cols-3 gap-1.5 text-center font-mono text-[11px]">
+                            <!-- Formats injectés -->
+                        </div>
                     </div>
                 </div>
 
-                <div>
-                    <label class="block text-xs uppercase font-bold text-gold tracking-wider mb-1">Définition</label>
-                    <textarea id="input-definition" required rows="3" placeholder="Explication précise du sens du mot..." class="w-full px-4 py-2.5 rounded-xl bg-paper border border-borderPaper text-sm focus:outline-none focus:ring-2 focus:ring-gold"></textarea>
+                <!-- 3. NOTES PERSONNELLES & EXPORT -->
+                <div class="bg-obsidian-950 rounded-2xl p-4 border border-indigo-500/20 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <label for="research-notes" class="text-xs font-bold text-white flex items-center gap-1.5">
+                            <i data-lucide="file-text" class="w-4 h-4 text-sky-400"></i>
+                            Mes notes sur l'auteur & la vidéo
+                        </label>
+                        <span id="save-indicator" class="text-[10px] text-sky-400 font-mono">Sauvegardé</span>
+                    </div>
+                    <textarea 
+                        id="research-notes" 
+                        rows="3" 
+                        oninput="saveNotesLocally()"
+                        placeholder="Notez ici vos informations utiles sur l'auteur, ses coordonnées ou les points clés de la vidéo..."
+                        class="w-full bg-obsidian-900 border border-indigo-500/20 focus:border-sky-400 rounded-xl p-2.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none resize-y"
+                    ></textarea>
+                    <div class="flex items-center gap-2">
+                        <button onclick="exportReport('json')" class="flex-1 py-2 px-3 rounded-xl bg-obsidian-850 hover:bg-indigo-950/80 text-slate-200 text-xs font-medium border border-indigo-500/20 flex items-center justify-center gap-1.5 transition">
+                            <i data-lucide="file-json" class="w-3.5 h-3.5 text-sky-400"></i> Exporter JSON
+                        </button>
+                        <button onclick="exportReport('txt')" class="flex-1 py-2 px-3 rounded-xl bg-obsidian-850 hover:bg-indigo-950/80 text-slate-200 text-xs font-medium border border-indigo-500/20 flex items-center justify-center gap-1.5 transition">
+                            <i data-lucide="download" class="w-3.5 h-3.5 text-violet-400"></i> Exporter TXT
+                        </button>
+                    </div>
                 </div>
 
-                <div>
-                    <label class="block text-xs uppercase font-bold text-gold tracking-wider mb-1">Exemple d'usage</label>
-                    <textarea id="input-example" rows="2" placeholder="« Phrase illustrant le mot en contexte... »" class="w-full px-4 py-2.5 rounded-xl bg-paper border border-borderPaper text-sm italic focus:outline-none focus:ring-2 focus:ring-gold"></textarea>
-                </div>
-
-                <div class="pt-2 flex justify-end gap-3">
-                    <button type="button" onclick="closeAddWordModal()" class="px-4 py-2.5 text-xs font-semibold rounded-xl bg-paper hover:bg-borderPaper/50 border border-borderPaper text-ink">
-                        Annuler
-                    </button>
-                    <button type="submit" class="px-6 py-2.5 text-xs font-semibold rounded-xl bg-ink text-cream hover:bg-gold transition shadow-md">
-                        Enregistrer le mot
-                    </button>
-                </div>
-            </form>
-        </div>
+            </div>
+        </aside>
     </div>
 
-    <!-- TOAST NOTIFICATION -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-ink text-cream px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none border border-gold/30">
-        <i id="toast-icon" class="fa-solid fa-check-circle text-gold"></i>
-        <span id="toast-message">Action effectuée</span>
-    </div>
-
-    <!-- APPLICATION LOGIC JS -->
+    <!-- =========================================================
+         SCRIPT LOGIQUE VYPN & ANALYSEUR AUTEUR
+         ========================================================= -->
     <script>
-        // Initial Dataset of 30 Sophisticated French Words
-        const defaultWords = [
-            {
-                id: 'agelaste',
-                word: 'AGÉLASTE',
-                phonetic: '/ a.ʒə.last /',
-                gram: 'nom ou adjectif',
-                definition: 'Une personne agélaste est quelqu\'un qui n\'a aucun humour. C\'est une personne très sérieuse, qui ne rit jamais, même face à des situations légèrement amusantes.',
-                example: '« Malgré l\'atmosphère festive du salon littéraire, le vieil érudit demeura agélaste toute la soirée. »'
-            },
-            {
-                id: 'terpsichoreen',
-                word: 'TERPSICHORÉEN',
-                phonetic: '/ tɛʁp.si.kɔ.ʁe.ɛ̃ /',
-                gram: 'adjectif',
-                definition: 'Qui a rapport à la danse, à son art, à son mouvement gracieux. Se dit d\'un style, d\'un geste ou d\'une performance chorégraphique d\'une grande élégance.',
-                example: '« Elle s\'avançait sur la scène avec une grâce terpsichoréenne qui subjugua le public en un instant. »'
-            },
-            {
-                id: 'systaltique',
-                word: 'SYSTALTIQUE',
-                phonetic: '/ sis.tal.tik /',
-                gram: 'adjectif',
-                definition: 'Se dit d\'un mouvement rythmique, en particulier des contractions et dilatations successives du cœur et des artères.',
-                example: '« Le rythme systaltique de la musique électronique résonnait comme les battements d\'un cœur géant. »'
-            },
-            {
-                id: 'accointance',
-                word: 'ACCOINTANCE',
-                phonetic: '/ a.kwɛ̃.tɑ̃s /',
-                gram: 'nom féminin',
-                definition: 'Relation d\'amitié superficielle ou de fréquentation régulière, souvent liée à un intérêt commun ou à un milieu social précis.',
-                example: '« Ses accointances avec le milieu artistique parisien lui ouvrirent sans peine les portes des plus galeries. »'
-            },
-            {
-                id: 'dilatoire',
-                word: 'DILATOIRE',
-                phonetic: '/ di.la.twaʁ /',
-                gram: 'adjectif',
-                definition: 'Qui vise à gagner du temps, à retarder une décision, une réponse ou un jugement.',
-                example: '« L\'avocat multipliait les manœuvres dilatoires pour différer le verdict de quelques semaines. »'
-            },
-            {
-                id: 'vesperal',
-                word: 'VESPÉRAL',
-                phonetic: '/ vɛs.pe.ʁal /',
-                gram: 'adjectif',
-                definition: 'Qui a lieu le soir, qui appartient au soir ou au crépuscule.',
-                example: '« La fraîcheur vespérale apaisait la chaleur étouffante qui avait régné toute la journée. »'
-            },
-            {
-                id: 'marasme',
-                word: 'MARASME',
-                phonetic: '/ ma.ʁasm /',
-                gram: 'nom masculin',
-                definition: 'Période de stagnation, de langueur ou de dépression morale, économique ou intellectuelle.',
-                example: '« L\'entreprise s\'efforçait de sortir du marasme économique dans lequel elle s\'enfonçait depuis deux ans. »'
-            },
-            {
-                id: 'soliloque',
-                word: 'SOLILOQUE',
-                phonetic: '/ sɔ.li.lɔk /',
-                gram: 'nom masculin',
-                definition: 'Discours d\'une personne qui se parle à elle-même ou monologue intérieur prononcé à voix haute.',
-                example: '« Absorbé dans son soliloque, il ne s\'était pas rendu compte que toute la pièce l\'écoutait. »'
-            },
-            {
-                id: 'captieux',
-                word: 'CAPTIEUX',
-                phonetic: '/ kap.sjø /',
-                gram: 'adjectif',
-                definition: 'Qui cherche à tromper ou à induire en erreur sous des apparences de vérité et de séduction.',
-                example: '« Méfiez-vous de ses arguments captieux, ils sont formulés pour vous séduire sans rien prouver. »'
-            },
-            {
-                id: 'evanescent',
-                word: 'ÉVANESCENT',
-                phonetic: '/ e.va.nɛs.sɑ̃ /',
-                gram: 'adjectif',
-                definition: 'Qui disparaît peu à peu, qui s\'efface doucement comme une fumée ou un souvenir fugace.',
-                example: '« Les couleurs évanescentes du couchant laissaient place aux ombres de la nuit. »'
-            },
-            {
-                id: 'hypotypose',
-                word: 'HYPOTYPOSE',
-                phonetic: '/ i.pɔ.ti.poz /',
-                gram: 'nom féminin',
-                definition: 'Figure de style qui peint une scène de manière si vivante et animée qu\'elle semble se dérouler sous les yeux du lecteur.',
-                example: '« Grâce à une hypotypose saisissante, le romancier fit ressentir toute l\'intensité du combat. »'
-            },
-            {
-                id: 'pusillanime',
-                word: 'PUSILLANIME',
-                phonetic: '/ py.zi.la.nim /',
-                gram: 'adjectif ou nom',
-                definition: 'Qui manque d\'audace, de courage et de fermeté. Se dit d\'une personne craintive devant la moindre difficulté.',
-                example: '« Face aux responsabilités du poste, son comportement pusillanime déçut ses collaborateurs. »'
-            },
-            {
-                id: 'aboulie',
-                word: 'ABOULIE',
-                phonetic: '/ a.bu.li /',
-                gram: 'nom féminin',
-                definition: 'Incapacité pathologique ou extrême à prendre des décisions ou à passer à l\'action.',
-                example: '« Plongé dans une profonde aboulie, il passait ses journées à hésiter sans jamais concrétiser ses projets. »'
-            },
-            {
-                id: 'thaumaturge',
-                word: 'THAUMATURGE',
-                phonetic: '/ to.ma.tyʁʒ /',
-                gram: 'nom ou adjectif',
-                definition: 'Personne qui prétend accomplir des miracles ou des guérisons extraordinaires.',
-                example: '« La légende populaire attribuait à ce saint ermite des dons de thaumaturge. »'
-            },
-            {
-                id: 'nycthemere',
-                word: 'NYCTHÉMÈRE',
-                phonetic: '/ nik.te.mɛʁ /',
-                gram: 'nom masculin',
-                definition: 'Unité de temps de 24 heures correspondant à un cycle complet d\'un jour et d\'une nuit.',
-                example: '« Les rythmes biologiques du corps humain s\'organisent principalement autour du nycthémère. »'
-            },
-            {
-                id: 'callipyge',
-                word: 'CALLIPYGE',
-                phonetic: '/ ka.li.piʒ /',
-                gram: 'adjectif',
-                definition: 'Qui possède de belles fesses harmonieuses et bien sculptées (d\'abord employé pour les statues antiques).',
-                example: '« La statue de Vénus callipyge attirait le regard des visiteurs du musée par l\'harmonie de ses formes. »'
-            },
-            {
-                id: 'coruscant',
-                word: 'CORUSCANT',
-                phonetic: '/ kɔ.ʁys.kɑ̃ /',
-                gram: 'adjectif',
-                definition: 'Qui brille d\'un éclat vif, étincelant et scintillant.',
-                example: '« La reine portait une couronne coruscante de diamants sous les lustres du palais. »'
-            },
-            {
-                id: 'dichotomie',
-                word: 'DICHOTOMIE',
-                phonetic: '/ di.kɔ.tɔ.mi /',
-                gram: 'nom féminin',
-                definition: 'Division ou opposition claire et tranchée entre deux éléments contraires.',
-                example: '« Il existe une dichotomie évidente entre ses discours idéalistes et ses actions pragmatiques. »'
-            },
-            {
-                id: 'ataraxie',
-                word: 'ATARAXIE',
-                phonetic: '/ a.ta.ʁak.si /',
-                gram: 'nom féminin',
-                definition: 'Tranquillité d\'âme absolue, absence totale de trouble ou de passion (idéal des stoïciens et épicuriens).',
-                example: '« Par la méditation quotidienne, le sage recherchait une ataraxie inébranlable. »'
-            },
-            {
-                id: 'eristique',
-                word: 'ÉRISTIQUE',
-                phonetic: '/ e.ʁis.tik /',
-                gram: 'adjectif ou nom',
-                definition: 'Qui a rapport à la joute verbale et à la controverse; art de disputer en cherchant la victoire plutôt que la vérité.',
-                example: '« Le débat tourna à l\'exercice éristique où chacun cherchait seulement à triompher de son rival. »'
-            },
-            {
-                id: 'palimpseste',
-                word: 'PALIMPSESTE',
-                phonetic: '/ pa.lɛ̃p.sɛst /',
-                gram: 'nom masculin',
-                definition: 'Parchemin dont on a effacé la première écriture pour en réécrire une autre, mais où l\'ancienne reste visible par transparence.',
-                example: '« La ville historique est un véritable palimpseste où chaque époque a laissé ses traces superposées. »'
-            },
-            {
-                id: 'antepenultieme',
-                word: 'ANTÉPÉNULTIÈME',
-                phonetic: '/ ɑ̃.te.pe.nyl.tjɛm /',
-                gram: 'adjectif ou nom',
-                definition: 'Qui précède immédiatement l\'avant-dernier (le troisième en partant de la fin).',
-                example: '« L\'équipe a marqué un but décisif à l\'antépénultième minute du match. »'
-            },
-            {
-                id: 'proteiforme',
-                word: 'PROTÉIFORME',
-                phonetic: '/ pʁɔ.te.i.fɔʁm /',
-                gram: 'adjectif',
-                definition: 'Qui peut prendre des formes extrêmement variées ou changer fréquemment d\'apparence.',
-                example: '« Cet artiste accompli déploie un talent protéiforme à travers la peinture, la sculpture et le théâtre. »'
-            },
-            {
-                id: 'hedonisme',
-                word: 'HÉDONISME',
-                phonetic: '/ e.dɔ.nism /',
-                gram: 'nom masculin',
-                definition: 'Doctrine philosophique qui fait du plaisir le but suprême de la vie et le souverain bien.',
-                example: '« Son hédonisme assumé le poussait à savourer chaque instant sans se préoccuper du lendemain. »'
-            },
-            {
-                id: 'acrimonie',
-                word: 'ACRIMONIE',
-                phonetic: '/ a.kʁi.mɔ.ni /',
-                gram: 'nom féminin',
-                definition: 'Humeur aigre, mauvaise grâce qui se manifeste par des paroles blessantes ou hargneuses.',
-                example: '« Il répondit aux critiques avec une acrimonie qui surprit la table de réunion. »'
-            },
-            {
-                id: 'serendipite',
-                word: 'SÉRENDIPITÉ',
-                phonetic: '/ se.ʁɑ̃.di.pi.te /',
-                gram: 'nom féminin',
-                definition: 'Faculté de découvrir par hasard et sagacité des choses précieuses ou utiles qu\'on ne cherchait pas.',
-                example: '« C\'est grâce à la sérendipité que la pénicilline a été découverte par Alexander Fleming. »'
-            },
-            {
-                id: 'petrichor',
-                word: 'PÉTRICHOR',
-                phonetic: '/ pe.tʁi.kɔʁ /',
-                gram: 'nom masculin',
-                definition: 'Odeur particulière, fraîche et terreuse, que exhale la terre sèche après avoir été frappée par la pluie.',
-                example: '« L\'odeur envoûtante du pétrichor s\'élevait du jardin juste après le premier orage d\'été. »'
-            },
-            {
-                id: 'quintessence',
-                word: 'QUINTESSENCE',
-                phonetic: '/ kɛ̃.tɛs.sɑ̃s /',
-                gram: 'nom féminin',
-                definition: 'Ce qu\'il y a de plus subtil, de plus parfait et de plus essentiel dans une chose.',
-                example: '« Ce poème court représente la quintessence du romantisme français. »'
-            },
-            {
-                id: 'chimerique',
-                word: 'CHIMÉRIQUE',
-                phonetic: '/ ʃi.me.ʁik /',
-                gram: 'adjectif',
-                definition: 'Qui est sans fondement réel, irréalisable et qui relève uniquement de l\'imagination pure.',
-                example: '« Il poursuivait le rêve chimérique de construire une machine au mouvement perpétuel. »'
-            },
-            {
-                id: 'obequial',
-                word: 'OBÉQUIAL',
-                phonetic: '/ ɔ.be.kɥi.al /',
-                gram: 'adjectif',
-                definition: 'Relatif au salut, aux salutations cérémonieuses ou à l\'action d\'exprimer son respect avec déférence.',
-                example: '« Le diplomate adressa au monarque une inclinaison obéquiale empreinte d\'une solennité absolue. »'
-            }
+        // --- 1. DONNÉES DE DÉMONSTRATION ---
+        const SERVERS = [
+            { id: 'fr', country: 'France', city: 'Paris #FR-04', flag: '🇫🇷', ip: '185.220.101.42', ping: 14, load: 28 },
+            { id: 'ch', country: 'Suisse', city: 'Zurich #CH-01', flag: '🇨🇭', ip: '194.230.158.19', ping: 21, load: 19 },
+            { id: 'jp', country: 'Japon', city: 'Tokyo #JP-09', flag: '🇯🇵', ip: '103.152.220.88', ping: 148, load: 42 },
+            { id: 'us', country: 'États-Unis', city: 'New York #US-12', flag: '🇺🇸', ip: '198.54.132.77', ping: 86, load: 54 },
+            { id: 'ca', country: 'Canada', city: 'Montréal #CA-03', flag: '🇨🇦', ip: '142.44.215.104', ping: 92, load: 31 },
+            { id: 'is', country: 'Islande', city: 'Reykjavik #IS-02', flag: '🇮🇸', ip: '82.221.139.61', ping: 49, load: 15 }
         ];
 
-        // App State Management
-        let wordsDeck = [];
-        let favoriteIds = [];
-        let currentWord = null;
-        let activeTab = 'explore';
-        let currentCategoryFilter = 'all';
+        const VIDEO_DATABASE = {
+            cyber_fr: {
+                id: 'cyber_fr',
+                url: 'https://streamhub.tv/watch?v=cyber-sec-2026',
+                author: {
+                    name: 'CyberSec France',
+                    initials: 'CS',
+                    gradient: 'from-indigo-500 to-cyan-500',
+                    handle: '@CyberSecFR • ID: UC98x_SecFR',
+                    country: 'France (Lyon)',
+                    joined: 'Depuis 2019',
+                    bio: 'Ingénieur en sécurité offensive et analyste réseau. Vulgarisation sur la protection des données, les tunnels chiffrés et l’architecture Zero-Trust.',
+                    subs: '482 K',
+                    views: '34.8 M',
+                    freq: '2 / sem',
+                    contact: 'contact@cybersec-fr.io',
+                    socials: ['GitHub', 'Mastodon', 'Site Web']
+                },
+                video: {
+                    title: 'Comment fonctionnent les VPN modernes et l’architecture Zero-Trust en 2026',
+                    duration: '24:18',
+                    views: '128 450 vues',
+                    date: '12 Déc. 2026',
+                    category: 'Cybersécurité & Réseaux',
+                    summary: 'Cette vidéo décortique le fonctionnement interne du protocole WireGuard, la gestion des clés éphémères, la prévention des fuites WebRTC/DNS et l’importance de la juridiction des serveurs pour la confidentialité numérique.',
+                    chapters: [
+                        { time: '00:00', label: 'Introduction : Pourquoi le chiffrement classique ne suffit plus' },
+                        { time: '04:15', label: 'Anatomie du protocole WireGuard vs OpenVPN' },
+                        { time: '11:40', label: 'Démonstration : Détecter et bloquer les fuites DNS & WebRTC' },
+                        { time: '18:05', label: 'Serveurs RAM-Only et juridictions protectrices (Suisse, Islande)' }
+                    ],
+                    tags: ['#Cybersécurité', '#VPN', '#WireGuard', '#ViePrivée', '#ZeroTrust', '#Réseau'],
+                    resources: [
+                        { title: 'Livre Blanc WireGuard (PDF)', url: 'https://wireguard.com/papers/wireguard.pdf' },
+                        { title: 'Outil d’audit DNS Leak', url: 'https://dnsleaktest.shieldnet.local' }
+                    ],
+                    formats: [
+                        { label: '4K AV1', size: '640 Mo' },
+                        { label: '1080p60', size: '295 Mo' },
+                        { label: 'Audio Opus', size: '24 Mo' }
+                    ]
+                }
+            },
+            tech_vision: {
+                id: 'tech_vision',
+                url: 'https://streamhub.tv/watch?v=local-llm-guide',
+                author: {
+                    name: 'TechVision Lab',
+                    initials: 'TV',
+                    gradient: 'from-emerald-500 to-teal-600',
+                    handle: '@TechVisionLab • ID: UC44m_TVLab',
+                    country: 'Suisse (Genève)',
+                    joined: 'Depuis 2021',
+                    bio: 'Laboratoire indépendant de tests matériels et d’intelligence artificielle embarquée. Benchmarks transparents sans sponsor caché.',
+                    subs: '815 K',
+                    views: '61.2 M',
+                    freq: '1 / sem',
+                    contact: 'presse@techvision-lab.ch',
+                    socials: ['HuggingFace', 'X / Twitter', 'Discord']
+                },
+                video: {
+                    title: 'Exécuter des modèles IA puissants 100% hors-ligne sur votre machine locale',
+                    duration: '31:45',
+                    views: '310 920 vues',
+                    date: '08 Déc. 2026',
+                    category: 'Intelligence Artificielle & Hardware',
+                    summary: 'Guide complet sur la quantification GGUF, l’optimisation mémoire VRAM et la confidentialité totale des requêtes grâce à l’inférence locale sans cloud.',
+                    chapters: [
+                        { time: '00:00', label: 'Les enjeux de confidentialité des assistants cloud' },
+                        { time: '06:30', label: 'Comprendre la quantification 4-bit et 8-bit' },
+                        { time: '15:20', label: 'Comparatif de performance GPU vs NPU unifié' },
+                        { time: '25:10', label: 'Configuration d’un serveur local sécurisé' }
+                    ],
+                    tags: ['#IALocale', '#OpenSource', '#Confidentialité', '#Hardware', '#LLM'],
+                    resources: [
+                        { title: 'Dépôt GitHub des scripts de benchmark', url: 'https://github.com/techvision-lab/bench' },
+                        { title: 'Tableau comparatif VRAM 2026', url: 'https://techvision-lab.ch/vram-chart' }
+                    ],
+                    formats: [
+                        { label: '4K HDR', size: '890 Mo' },
+                        { label: '1080p', size: '340 Mo' },
+                        { label: 'Audio AAC', size: '31 Mo' }
+                    ]
+                }
+            },
+            docu_monde: {
+                id: 'docu_monde',
+                url: 'https://streamhub.tv/watch?v=cables-sous-marins',
+                author: {
+                    name: 'Atlas Géopolitique',
+                    initials: 'AG',
+                    gradient: 'from-amber-500 to-rose-600',
+                    handle: '@AtlasGeo • ID: UC12k_Atlas',
+                    country: 'Canada (Montréal)',
+                    joined: 'Depuis 2018',
+                    bio: 'Documentaires cartographiques sur les infrastructures mondiales, les câbles sous-marins et la souveraineté numérique des États.',
+                    subs: '1.24 M',
+                    views: '98.5 M',
+                    freq: '3 / mois',
+                    contact: 'redaction@atlas-geo.ca',
+                    socials: ['Patreon', 'Instagram', 'Podcast']
+                },
+                video: {
+                    title: 'La guerre invisible des câbles sous-marins : Qui contrôle le trafic Internet ?',
+                    duration: '42:10',
+                    views: '542 100 vues',
+                    date: '29 Nov. 2026',
+                    category: 'Géopolitique & Infrastructures',
+                    summary: 'Exploration cartographique des 550 câbles de fibre optique qui transportent 99% des communications intercontinentales, leurs points névralgiques et leur surveillance.',
+                    chapters: [
+                        { time: '00:00', label: '99% d’Internet passe sous les océans' },
+                        { time: '09:50', label: 'Les points d’étranglement stratégiques (Mer Rouge, Atlantique)' },
+                        { time: '22:15', label: 'Navires câbliers et protection des infrastructures' },
+                        { time: '34:00', label: 'L’avenir : Constellations satellites vs Fibre optique' }
+                    ],
+                    tags: ['#Géopolitique', '#Internet', '#Infrastructure', '#Documentaire', '#Cartographie'],
+                    resources: [
+                        { title: 'Carte interactive Submarine Cable Map', url: 'https://submarinecablemap.com' },
+                        { title: 'Bibliographie complète de l’épisode', url: 'https://atlas-geo.ca/sources-cables' }
+                    ],
+                    formats: [
+                        { label: '4K Master', size: '1.2 Go' },
+                        { label: '1080p', size: '450 Mo' },
+                        { label: 'Audio MP3', size: '39 Mo' }
+                    ]
+                }
+            }
+        };
 
-        // Initialize Application
+        // --- 2. ÉTAT GLOBAL DE L'APPLICATION ---
+        let state = {
+            vpnConnected: true,
+            selectedServer: SERVERS[0],
+            blockedTrackers: 142,
+            tabs: [
+                { id: 1, title: 'StreamHub — Architecture Zero-Trust', url: 'https://streamhub.tv/watch?v=cyber-sec-2026', type: 'video', profileKey: 'cyber_fr' },
+                { id: 2, title: 'Diagnostic IP & Fuite DNS', url: 'https://shieldnet.os/ip-diagnostic', type: 'ip_check', profileKey: null }
+            ],
+            activeTabId: 1,
+            history: [
+                { time: '23:41', title: 'StreamHub — Architecture Zero-Trust', url: 'https://streamhub.tv/watch?v=cyber-sec-2026' },
+                { time: '23:35', title: 'Diagnostic IP & Fuite DNS', url: 'https://shieldnet.os/ip-diagnostic' }
+            ],
+            currentVideoProfile: VIDEO_DATABASE.cyber_fr,
+            trafficDown: Array(30).fill(75),
+            trafficUp: Array(30).fill(25)
+        };
+
+        // --- 3. INITIALISATION AU CHARGEMENT ---
         window.addEventListener('DOMContentLoaded', () => {
-            loadLocalStorage();
-            updateFavBadge();
-            updateTotalBadge();
-            getRandomWord();
-            renderDictionary();
-            renderFavorites();
+            lucide.createIcons();
+            renderServerList();
+            renderTabs();
+            renderViewport();
+            renderVideoProfile(state.currentVideoProfile);
+            loadSavedNotes();
+            startTelemetryLoop();
         });
 
-        // Local Storage Helpers
-        function loadLocalStorage() {
-            const storedFavs = localStorage.getItem('lexique_favorites');
-            if (storedFavs) {
-                try { favoriteIds = JSON.parse(storedFavs); } catch (e) { favoriteIds = []; }
-            }
-
-            const customWords = localStorage.getItem('lexique_custom_words');
-            let addedWords = [];
-            if (customWords) {
-                try { addedWords = JSON.parse(customWords); } catch (e) { addedWords = []; }
-            }
-
-            wordsDeck = [...defaultWords, ...addedWords];
+        // --- 4. GESTION DU VPN & TÉLÉMÉTRIE ---
+        function toggleVPN() {
+            state.vpnConnected = !state.vpnConnected;
+            updateVPNUI();
+            renderViewport();
+            showToast(
+                state.vpnConnected 
+                    ? `VYPN connecté via ${state.selectedServer.city}` 
+                    : 'Attention : Tunnel VYPN déconnecté (IP réelle exposée)',
+                state.vpnConnected ? 'cyan' : 'rose'
+            );
         }
 
-        function saveFavorites() {
-            localStorage.setItem('lexique_favorites', JSON.stringify(favoriteIds));
-            updateFavBadge();
-        }
-
-        function saveCustomWords(newWordObj) {
-            const customWords = localStorage.getItem('lexique_custom_words');
-            let addedWords = [];
-            if (customWords) {
-                try { addedWords = JSON.parse(customWords); } catch (e) {}
+        function selectServer(serverId) {
+            const srv = SERVERS.find(s => s.id === serverId);
+            if (!srv) return;
+            state.selectedServer = srv;
+            if (!state.vpnConnected) {
+                state.vpnConnected = true;
             }
-            addedWords.push(newWordObj);
-            localStorage.setItem('lexique_custom_words', JSON.stringify(addedWords));
-            wordsDeck.push(newWordObj);
-            updateTotalBadge();
-            renderDictionary();
+            renderServerList();
+            updateVPNUI();
+            renderViewport();
+            showToast(`Emplacement VYPN : ${srv.flag} ${srv.city} (${srv.ping} ms)`, 'cyan');
         }
 
-        // Navigation & Tabs
-        function switchTab(tab) {
-            activeTab = tab;
+        function selectServer(serverId) {
+            const srv = SERVERS.find(s => s.id === serverId);
+            if (!srv) return;
+            state.selectedServer = srv;
+            if (!state.vpnConnected) {
+                state.vpnConnected = true;
+            }
+            renderServerList();
+            updateVPNUI();
+            renderViewport();
+            showToast(`Serveur basculé sur ${srv.flag} ${srv.city} (${srv.ping} ms)`, 'cyan');
+        }
 
-            const secExplore = document.getElementById('section-explore');
-            const secFavs = document.getElementById('section-favorites');
-            const secDict = document.getElementById('section-dictionary');
-
-            const navExplore = document.getElementById('nav-explore');
-            const navFavs = document.getElementById('nav-favorites');
-            const navDict = document.getElementById('nav-dictionary');
-
-            // Reset Tab styles
-            [navExplore, navFavs, navDict].forEach(b => {
-                b.className = "px-4 py-2 rounded-lg text-sm font-medium text-inkLight hover:text-ink transition-all duration-200 relative";
+        function pingAllServers() {
+            SERVERS.forEach(s => {
+                const delta = Math.floor(Math.random() * 9) - 4;
+                s.ping = Math.max(8, s.ping + delta);
             });
-
-            secExplore.classList.add('hidden');
-            secFavs.classList.add('hidden');
-            secDict.classList.add('hidden');
-
-            if (tab === 'explore') {
-                secExplore.classList.remove('hidden');
-                navExplore.className = "px-4 py-2 rounded-lg text-sm font-medium text-ink bg-cardBg shadow-sm transition-all duration-200";
-            } else if (tab === 'favorites') {
-                secFavs.classList.remove('hidden');
-                navFavs.className = "px-4 py-2 rounded-lg text-sm font-medium text-ink bg-cardBg shadow-sm transition-all duration-200 relative";
-                renderFavorites();
-            } else if (tab === 'dictionary') {
-                secDict.classList.remove('hidden');
-                navDict.className = "px-4 py-2 rounded-lg text-sm font-medium text-ink bg-cardBg shadow-sm transition-all duration-200";
-                renderDictionary();
-            }
+            renderServerList();
+            updateVPNUI();
+            showToast('Latence des serveurs actualisée', 'cyan');
         }
 
-        // Random Card Display Logic
-        function getRandomWord() {
-            if (wordsDeck.length === 0) return;
+        function updateVPNUI() {
+            const powerBtn = document.getElementById('vpn-power-btn');
+            const powerIcon = document.getElementById('vpn-power-icon');
+            const btnLabel = document.getElementById('vpn-btn-label');
+            const vpnRing = document.getElementById('vpn-ring');
+            const vpnRipple = document.getElementById('vpn-ripple');
+            const glowBg = document.getElementById('vpn-glow-bg');
+            const mainStatus = document.getElementById('vpn-main-status');
+            const subStatus = document.getElementById('vpn-sub-status');
             
-            // Pick a random word (try not to repeat current if possible)
-            let randomIndex;
-            do {
-                randomIndex = Math.floor(Math.random() * wordsDeck.length);
-            } while (wordsDeck.length > 1 && wordsDeck[randomIndex].id === currentWord?.id);
+            const headerBadge = document.getElementById('header-status-badge');
+            const headerDot = document.getElementById('header-status-dot');
+            const headerText = document.getElementById('header-status-text');
+            const headerIp = document.getElementById('header-ip');
+            const urlLockIcon = document.getElementById('url-lock-icon');
 
-            currentWord = wordsDeck[randomIndex];
-            displayCard(currentWord);
-        }
+            if (state.vpnConnected) {
+                powerBtn.className = 'relative group w-24 h-24 rounded-full bg-gradient-to-tr from-indigo-600 to-sky-500 p-[2px] vypn-glow hover:scale-105 active:scale-95 transition-all duration-300';
+                powerIcon.className = 'w-8 h-8 text-sky-400 transition-colors';
+                btnLabel.textContent = 'ACTIF';
+                btnLabel.className = 'text-[9px] font-mono uppercase tracking-widest text-sky-300 mt-1';
+                vpnRing.classList.remove('hidden');
+                vpnRipple.classList.remove('hidden');
+                glowBg.className = 'absolute inset-0 bg-indigo-500/5 transition-colors duration-500 pointer-events-none';
+                mainStatus.textContent = 'Bouclier VYPN Actif';
+                subStatus.textContent = `${state.selectedServer.city} • ${state.selectedServer.ping} ms`;
+                subStatus.className = 'text-xs text-sky-400 font-mono mt-0.5';
 
-        function displayCard(wordObj) {
-            currentWord = wordObj;
-            const cardEl = document.getElementById('flashcard');
-
-            // Animation transition
-            cardEl.classList.remove('card-active');
-            cardEl.classList.add('card-enter');
-
-            setTimeout(() => {
-                document.getElementById('card-word').textContent = wordObj.word;
-                document.getElementById('card-phonetic').textContent = wordObj.phonetic || '';
-                document.getElementById('card-gram').textContent = wordObj.gram || '';
-                document.getElementById('card-definition').textContent = wordObj.definition;
-                document.getElementById('card-example').textContent = wordObj.example ? `${wordObj.example}` : '';
-
-                updateFavButtonState();
-
-                cardEl.classList.remove('card-enter');
-                cardEl.classList.add('card-active');
-            }, 150);
-        }
-
-        // Speech Synthesis Audio
-        function speakCurrentWord() {
-            if (!currentWord || !('speechSynthesis' in window)) {
-                showToast("La synthèse vocale n'est pas disponible sur ce navigateur.", "fa-exclamation-triangle");
-                return;
-            }
-
-            window.speechSynthesis.cancel(); // Stop ongoing speech
-            const utterance = new SpeechSynthesisUtterance(currentWord.word.toLowerCase());
-            utterance.lang = 'fr-FR';
-            utterance.rate = 0.85; // Slightly slower for crisp articulation
-
-            window.speechSynthesis.speak(utterance);
-        }
-
-        function speakSpecificWord(wordText) {
-            if (!('speechSynthesis' in window)) return;
-            window.speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(wordText.toLowerCase());
-            utterance.lang = 'fr-FR';
-            utterance.rate = 0.85;
-            window.speechSynthesis.speak(utterance);
-        }
-
-        // Favorite Toggle System
-        function toggleFavoriteCurrent() {
-            if (!currentWord) return;
-            toggleFavorite(currentWord.id);
-            updateFavButtonState();
-        }
-
-        function toggleFavorite(id) {
-            const index = favoriteIds.indexOf(id);
-            if (index > -1) {
-                favoriteIds.splice(index, 1);
-                showToast("Mot retiré des favoris", "fa-bookmark");
+                headerBadge.className = 'flex items-center gap-2 px-3 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 font-medium';
+                headerDot.className = 'w-2 h-2 rounded-full bg-sky-400 animate-pulse';
+                headerText.textContent = 'VYPN CONNECTÉ';
+                headerIp.textContent = state.selectedServer.ip;
+                urlLockIcon.innerHTML = '<i data-lucide="shield-check" class="w-4 h-4 text-sky-400"></i>';
             } else {
-                favoriteIds.push(id);
-                showToast("Mot ajouté à vos favoris !", "fa-heart");
+                powerBtn.className = 'relative group w-24 h-24 rounded-full bg-gradient-to-tr from-rose-600 to-orange-500 p-[2px] vypn-glow-off hover:scale-105 active:scale-95 transition-all duration-300';
+                powerIcon.className = 'w-8 h-8 text-rose-400 transition-colors';
+                btnLabel.textContent = 'OFF';
+                btnLabel.className = 'text-[9px] font-mono uppercase tracking-widest text-rose-300 mt-1';
+                vpnRing.classList.add('hidden');
+                vpnRipple.classList.add('hidden');
+                glowBg.className = 'absolute inset-0 bg-rose-500/5 transition-colors duration-500 pointer-events-none';
+                mainStatus.textContent = 'Bouclier Désactivé';
+                subStatus.textContent = 'Navigation non chiffrée';
+                subStatus.className = 'text-xs text-rose-400 font-mono mt-0.5';
+
+                headerBadge.className = 'flex items-center gap-2 px-3 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-400 font-medium';
+                headerDot.className = 'w-2 h-2 rounded-full bg-rose-400';
+                headerText.textContent = 'NON PROTÉGÉ';
+                headerIp.textContent = '88.164.45.219 (FAI)';
+                urlLockIcon.innerHTML = '<i data-lucide="shield-off" class="w-4 h-4 text-rose-400"></i>';
             }
-            saveFavorites();
-
-            // Refresh UI views if active
-            if (activeTab === 'favorites') renderFavorites();
-            if (activeTab === 'dictionary') renderDictionary();
+            lucide.createIcons();
         }
 
-        function updateFavButtonState() {
-            if (!currentWord) return;
-            const isFav = favoriteIds.includes(currentWord.id);
-            const icon = document.getElementById('fav-icon');
-            const btn = document.getElementById('btn-fav-toggle');
-
-            if (isFav) {
-                icon.className = "fa-solid fa-bookmark text-xl text-burgundy";
-                btn.classList.add('bg-burgundy/10', 'border-burgundy/30');
-            } else {
-                icon.className = "fa-regular fa-bookmark text-xl text-inkLight";
-                btn.classList.remove('bg-burgundy/10', 'border-burgundy/30');
-            }
-        }
-
-        function updateFavBadge() {
-            const badge = document.getElementById('fav-badge');
-            badge.textContent = favoriteIds.length;
-        }
-
-        function updateTotalBadge() {
-            const badge = document.getElementById('total-count-badge');
-            badge.textContent = `${wordsDeck.length} mots`;
-        }
-
-        function clearAllFavorites() {
-            if (favoriteIds.length === 0) return;
-            favoriteIds = [];
-            saveFavorites();
-            renderFavorites();
-            showToast("Tous vos favoris ont été effacés", "fa-trash");
-        }
-
-        // Render Favorites List
-        function renderFavorites() {
-            const container = document.getElementById('fav-grid');
-            const emptyState = document.getElementById('fav-empty-state');
-            const clearBtn = document.getElementById('btn-clear-favs');
-
-            const favWords = wordsDeck.filter(w => favoriteIds.includes(w.id));
-
-            if (favWords.length === 0) {
-                emptyState.classList.remove('hidden');
-                container.classList.add('hidden');
-                clearBtn.classList.add('hidden');
-                return;
-            }
-
-            emptyState.classList.add('hidden');
-            container.classList.remove('hidden');
-            clearBtn.classList.remove('hidden');
-
-            container.innerHTML = favWords.map(w => createMiniCardHTML(w, true)).join('');
-        }
-
-        // Render Full Dictionary Index
-        function renderDictionary() {
-            const container = document.getElementById('dict-grid');
-            const searchVal = document.getElementById('dict-search')?.value.toLowerCase().trim() || '';
-
-            let filtered = wordsDeck;
-
-            // Apply Category filter
-            if (currentCategoryFilter === 'nom') {
-                filtered = filtered.filter(w => w.gram.toLowerCase().includes('nom'));
-            } else if (currentCategoryFilter === 'adjectif') {
-                filtered = filtered.filter(w => w.gram.toLowerCase().includes('adjectif'));
-            }
-
-            // Apply Search Query
-            if (searchVal) {
-                filtered = filtered.filter(w => 
-                    w.word.toLowerCase().includes(searchVal) || 
-                    w.definition.toLowerCase().includes(searchVal)
-                );
-            }
-
-            if (filtered.length === 0) {
-                container.innerHTML = `
-                    <div class="col-span-full text-center py-12 text-inkLight bg-cardBg rounded-2xl border border-borderPaper">
-                        <i class="fa-solid fa-magnifying-glass text-2xl mb-2 text-gold"></i>
-                        <p class="font-serif font-bold text-base">Aucun résultat trouvé</p>
-                        <p class="text-xs">Essayez un autre mot-clé de recherche.</p>
-                    </div>
+        function renderServerList() {
+            const container = document.getElementById('server-list');
+            container.innerHTML = SERVERS.map(srv => {
+                const isSelected = srv.id === state.selectedServer.id;
+                const pingColor = srv.ping < 40 ? 'text-sky-400' : (srv.ping < 100 ? 'text-indigo-300' : 'text-amber-400');
+                return `
+                    <button onclick="selectServer('${srv.id}')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl border text-left transition ${isSelected ? 'bg-indigo-500/15 border-sky-400/40 text-white shadow-sm' : 'bg-obsidian-950/70 border-indigo-500/10 hover:bg-obsidian-850 text-slate-300'}">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="text-base shrink-0">${srv.flag}</span>
+                            <div class="truncate">
+                                <div class="text-xs font-semibold truncate">${srv.country}</div>
+                                <div class="text-[10px] font-mono text-slate-400 truncate">${srv.city}</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="text-[11px] font-mono ${pingColor}">${srv.ping} ms</span>
+                            <span class="w-2 h-2 rounded-full ${isSelected ? 'bg-sky-400 shadow-[0_0_8px_#38bdf8]' : 'bg-slate-700'}"></span>
+                        </div>
+                    </button>
                 `;
-                return;
-            }
-
-            container.innerHTML = filtered.map(w => createMiniCardHTML(w, false)).join('');
+            }).join('');
         }
 
-        function filterDictionary() {
-            renderDictionary();
-        }
+        function startTelemetryLoop() {
+            const canvas = document.getElementById('traffic-canvas');
+            const ctx = canvas.getContext('2d');
 
-        function filterCategory(cat) {
-            currentCategoryFilter = cat;
-            document.querySelectorAll('.cat-filter-btn').forEach(btn => {
-                if (btn.getAttribute('data-cat') === cat) {
-                    btn.className = "cat-filter-btn px-3 py-1.5 rounded-lg bg-ink text-cream transition";
-                } else {
-                    btn.className = "cat-filter-btn px-3 py-1.5 rounded-lg bg-paper border border-borderPaper text-ink hover:bg-borderPaper/50 transition";
+            setInterval(() => {
+                // Simulation réaliste du débit
+                let down = state.vpnConnected ? (65 + Math.random() * 45) : (40 + Math.random() * 30);
+                let up = state.vpnConnected ? (20 + Math.random() * 18) : (12 + Math.random() * 12);
+
+                document.getElementById('speed-down').textContent = down.toFixed(1) + ' Mbps';
+                document.getElementById('speed-up').textContent = up.toFixed(1) + ' Mbps';
+
+                state.trafficDown.push(down);
+                state.trafficDown.shift();
+                state.trafficUp.push(up);
+                state.trafficUp.shift();
+
+                // Incrément occasionnel du bloqueur de traceurs
+                if (document.getElementById('adblock-toggle').checked && Math.random() > 0.65) {
+                    state.blockedTrackers++;
+                    document.getElementById('blocked-count').textContent = state.blockedTrackers;
                 }
-            });
-            renderDictionary();
+
+                drawTrafficChart(canvas, ctx);
+            }, 1000);
         }
 
-        // HTML Generator for Word Cards in Grid View
-        function createMiniCardHTML(wordObj, isFavView) {
-            const isFav = favoriteIds.includes(wordObj.id);
-            return `
-                <div class="bg-cardBg border border-borderPaper rounded-2xl p-5 shadow-sm hover:shadow-cardHover transition-all flex flex-col justify-between group">
-                    <div>
-                        <div class="flex items-start justify-between gap-2 mb-2">
-                            <div>
-                                <h3 class="font-serif text-2xl font-bold text-burgundy group-hover:text-gold transition">
-                                    ${wordObj.word}
-                                </h3>
-                                <span class="font-mono text-xs text-inkLight">${wordObj.phonetic || ''}</span>
-                            </div>
-                            <div class="flex items-center gap-1">
-                                <button onclick="speakSpecificWord('${wordObj.word}')" title="Prononcer" class="p-2 text-inkLight hover:text-gold transition">
-                                    <i class="fa-solid fa-volume-high text-sm"></i>
-                                </button>
-                                <button onclick="toggleFavorite('${wordObj.id}')" title="Favori" class="p-2 text-inkLight hover:text-burgundy transition">
-                                    <i class="${isFav ? 'fa-solid text-burgundy' : 'fa-regular'} fa-bookmark text-sm"></i>
-                                </button>
-                            </div>
-                        </div>
+        function drawTrafficChart(canvas, ctx) {
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * window.devicePixelRatio;
+            canvas.height = rect.height * window.devicePixelRatio;
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
 
-                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-paper border border-borderPaper text-[11px] font-serif italic text-inkLight mb-3">
-                            ${wordObj.gram}
-                        </span>
+            const w = rect.width;
+            const h = rect.height;
+            ctx.clearRect(0, 0, w, h);
 
-                        <p class="text-sm text-ink leading-relaxed mb-4">
-                            ${wordObj.definition}
-                        </p>
-                    </div>
+            const drawLine = (data, color, fill) => {
+                ctx.beginPath();
+                data.forEach((val, idx) => {
+                    const x = (idx / (data.length - 1)) * w;
+                    const y = h - (val / 130) * h;
+                    if (idx === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                });
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 2;
+                ctx.stroke();
 
-                    ${wordObj.example ? `
-                        <div class="pt-3 border-t border-borderPaper/40 bg-paper/30 -mx-5 -mb-5 p-4 rounded-b-2xl">
-                            <p class="font-serif italic text-xs text-inkLight">
-                                ${wordObj.example}
-                            </p>
-                        </div>
-                    ` : ''}
-                </div>
-            `;
-        }
-
-        // Custom Word Creation Modal
-        function openAddWordModal() {
-            document.getElementById('modal-add-word').classList.remove('hidden');
-        }
-
-        function closeAddWordModal() {
-            document.getElementById('modal-add-word').classList.add('hidden');
-            document.getElementById('form-add-word').reset();
-        }
-
-        function handleAddNewWord(e) {
-            e.preventDefault();
-            const wordInput = document.getElementById('input-word').value.trim();
-            const phoneticInput = document.getElementById('input-phonetic').value.trim();
-            const gramInput = document.getElementById('input-gram').value;
-            const defInput = document.getElementById('input-definition').value.trim();
-            const exampleInput = document.getElementById('input-example').value.trim();
-
-            if (!wordInput || !defInput) return;
-
-            const newWord = {
-                id: 'custom_' + Date.now(),
-                word: wordInput.toUpperCase(),
-                phonetic: phoneticInput ? (phoneticInput.startsWith('/') ? phoneticInput : `/ ${phoneticInput} /`) : '',
-                gram: gramInput,
-                definition: defInput,
-                example: exampleInput ? `« ${exampleInput.replace(/^[«"]\s*|\s*[»"]$/g, '')} »` : ''
+                ctx.lineTo(w, h);
+                ctx.lineTo(0, h);
+                ctx.closePath();
+                ctx.fillStyle = fill;
+                ctx.fill();
             };
 
-            saveCustomWords(newWord);
-            closeAddWordModal();
-            showToast(`Mot "${newWord.word}" ajouté au lexique !`, "fa-plus");
-            
-            // Display newly created word
-            displayCard(newWord);
-            switchTab('explore');
+            drawLine(state.trafficDown, '#38bdf8', 'rgba(56, 189, 248, 0.14)');
+            drawLine(state.trafficUp, '#a78bfa', 'rgba(167, 139, 250, 0.12)');
         }
 
-        // Toast Notification System
-        function showToast(msg, iconClass = "fa-check-circle") {
-            const toast = document.getElementById('toast');
-            const toastMsg = document.getElementById('toast-message');
-            const toastIcon = document.getElementById('toast-icon');
+        // --- 5. GESTION DU NAVIGATEUR WEB SÉCURISÉ ---
+        function renderTabs() {
+            const container = document.getElementById('browser-tabs');
+            container.innerHTML = state.tabs.map(tab => {
+                const active = tab.id === state.activeTabId;
+                return `
+                    <div onclick="switchTab(${tab.id})" class="group flex items-center gap-2 px-3 py-2 rounded-t-xl text-xs font-medium cursor-pointer border-t border-x transition max-w-[210px] ${active ? 'bg-obsidian-950 border-indigo-500/25 text-white' : 'bg-obsidian-900/50 border-transparent text-slate-400 hover:text-slate-200 hover:bg-obsidian-850'}">
+                        <i data-lucide="globe" class="w-3.5 h-3.5 ${active ? 'text-sky-400' : 'text-slate-500'} shrink-0"></i>
+                        <span class="truncate">${tab.title}</span>
+                        ${state.tabs.length > 1 ? `<button onclick="closeTab(event, ${tab.id})" class="opacity-60 hover:opacity-100 hover:text-rose-400 ml-1"><i data-lucide="x" class="w-3 h-3"></i></button>` : ''}
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
 
-            toastMsg.textContent = msg;
-            toastIcon.className = `fa-solid ${iconClass} text-gold`;
+        function switchTab(tabId) {
+            state.activeTabId = tabId;
+            const tab = state.tabs.find(t => t.id === tabId);
+            if (tab) {
+                document.getElementById('url-input').value = tab.url;
+                if (tab.profileKey && VIDEO_DATABASE[tab.profileKey]) {
+                    selectVideoProfile(tab.profileKey, false);
+                }
+            }
+            renderTabs();
+            renderViewport();
+        }
 
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            toast.classList.add('translate-y-0', 'opacity-100');
+        function addNewTab() {
+            const newId = Date.now();
+            state.tabs.push({
+                id: newId,
+                title: 'Nouvel Onglet Privé',
+                url: 'https://shieldnet.os/search',
+                type: 'search',
+                profileKey: null
+            });
+            switchTab(newId);
+        }
+
+        function closeTab(e, tabId) {
+            e.stopPropagation();
+            if (state.tabs.length <= 1) return;
+            state.tabs = state.tabs.filter(t => t.id !== tabId);
+            if (state.activeTabId === tabId) {
+                state.activeTabId = state.tabs[state.tabs.length - 1].id;
+            }
+            switchTab(state.activeTabId);
+        }
+
+        function handleNavigate(e) {
+            e.preventDefault();
+            const raw = document.getElementById('url-input').value.trim();
+            if (!raw) return;
+
+            const activeTab = state.tabs.find(t => t.id === state.activeTabId);
+            let formattedUrl = raw;
+            let pageType = 'web';
+            let matchedProfile = null;
+
+            // Détection intelligente d'URL vidéo ou mots-clés
+            const lower = raw.toLowerCase();
+            if (lower.includes('local-llm') || lower.includes('techvision') || lower.includes('ia')) {
+                formattedUrl = raw.startsWith('http') ? raw : 'https://streamhub.tv/watch?v=local-llm-guide';
+                pageType = 'video';
+                matchedProfile = 'tech_vision';
+            } else if (lower.includes('cables') || lower.includes('atlas') || lower.includes('geopolitique')) {
+                formattedUrl = raw.startsWith('http') ? raw : 'https://streamhub.tv/watch?v=cables-sous-marins';
+                pageType = 'video';
+                matchedProfile = 'docu_monde';
+            } else if (lower.includes('watch') || lower.includes('video') || lower.includes('youtu') || lower.includes('streamhub') || lower.includes('cyber')) {
+                formattedUrl = raw.startsWith('http') ? raw : 'https://streamhub.tv/watch?v=cyber-sec-2026';
+                pageType = 'video';
+                matchedProfile = 'cyber_fr';
+            } else if (lower.includes('ip') || lower.includes('dns')) {
+                formattedUrl = 'https://shieldnet.os/ip-diagnostic';
+                pageType = 'ip_check';
+            } else if (!raw.startsWith('http://') && !raw.startsWith('https://')) {
+                formattedUrl = `https://search.shieldnet.os/?q=${encodeURIComponent(raw)}`;
+                pageType = 'search_results';
+            }
+
+            activeTab.url = formattedUrl;
+            activeTab.type = pageType;
+            activeTab.profileKey = matchedProfile;
+            activeTab.title = matchedProfile ? VIDEO_DATABASE[matchedProfile].video.title : formattedUrl.replace(/^https?:\/\//, '').slice(0, 28);
+
+            document.getElementById('url-input').value = formattedUrl;
+
+            // Ajout à l'historique chiffré
+            const now = new Date();
+            const timeStr = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+            state.history.unshift({ time: timeStr, title: activeTab.title, url: formattedUrl });
+
+            if (matchedProfile) {
+                selectVideoProfile(matchedProfile, false);
+            }
+
+            renderTabs();
+            renderViewport();
+        }
+
+        function loadPresetPage(preset) {
+            const activeTab = state.tabs.find(t => t.id === state.activeTabId);
+            if (preset === 'video_demo') {
+                activeTab.url = 'https://streamhub.tv/watch?v=cyber-sec-2026';
+                activeTab.title = 'StreamHub — Architecture Zero-Trust';
+                activeTab.type = 'video';
+                activeTab.profileKey = 'cyber_fr';
+                selectVideoProfile('cyber_fr', false);
+            } else if (preset === 'video_ai') {
+                activeTab.url = 'https://streamhub.tv/watch?v=local-llm-guide';
+                activeTab.title = 'TechVision — Modèles IA Locaux';
+                activeTab.type = 'video';
+                activeTab.profileKey = 'tech_vision';
+                selectVideoProfile('tech_vision', false);
+            } else if (preset === 'ip_check') {
+                activeTab.url = 'https://shieldnet.os/ip-diagnostic';
+                activeTab.title = 'Diagnostic IP & Fuite DNS';
+                activeTab.type = 'ip_check';
+            } else if (preset === 'history') {
+                activeTab.url = 'https://shieldnet.os/history';
+                activeTab.title = 'Historique Chiffré';
+                activeTab.type = 'history';
+            }
+            document.getElementById('url-input').value = activeTab.url;
+            renderTabs();
+            renderViewport();
+        }
+
+        function browserBack() { showToast('Navigation : Page précédente dans le tunnel', 'cyan'); }
+        function browserForward() { showToast('Navigation : Page suivante dans le tunnel', 'cyan'); }
+        function reloadPage() {
+            renderViewport();
+            showToast('Page rechargée via le nœud ' + state.selectedServer.city, 'cyan');
+        }
+
+        function renderViewport() {
+            const viewport = document.getElementById('browser-viewport');
+            const activeTab = state.tabs.find(t => t.id === state.activeTabId);
+
+            // Alerte si VPN déconnecté
+            const vpnBanner = !state.vpnConnected ? `
+                <div class="mb-4 p-3.5 rounded-2xl bg-rose-500/15 border border-rose-500/40 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 text-rose-200 text-xs">
+                        <i data-lucide="alert-triangle" class="w-5 h-5 text-rose-400 shrink-0"></i>
+                        <span><strong>Navigation exposée :</strong> Votre tunnel VPN est actuellement désactivé. Votre adresse IP réelle est visible par les sites visités.</span>
+                    </div>
+                    <button onclick="toggleVPN()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold transition">Activer le VPN</button>
+                </div>
+            ` : '';
+
+            if (activeTab.type === 'video') {
+                const data = VIDEO_DATABASE[activeTab.profileKey || 'cyber_fr'];
+                viewport.innerHTML = `
+                    ${vpnBanner}
+                    <div class="max-w-4xl mx-auto space-y-5">
+                        <!-- Lecteur Vidéo Simulé style VYPN -->
+                        <div class="rounded-3xl overflow-hidden bg-obsidian-900 border border-indigo-500/20 shadow-2xl">
+                            <div class="aspect-video bg-gradient-to-br from-obsidian-950 via-obsidian-850 to-indigo-950/80 relative flex flex-col items-center justify-center p-6 text-center group">
+                                <div class="absolute top-3 left-3 flex items-center gap-2 bg-obsidian-950/85 backdrop-blur px-3 py-1 rounded-full border border-indigo-500/25 text-[11px] font-mono text-sky-300">
+                                    <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+                                    Tunnel VYPN : ${state.vpnConnected ? state.selectedServer.city : 'Connexion Directe'}
+                                </div>
+                                <div class="absolute top-3 right-3 bg-obsidian-950/85 backdrop-blur px-2.5 py-1 rounded-lg border border-indigo-500/25 text-[11px] font-mono text-slate-300">
+                                    4K • Zero-Tracking
+                                </div>
+
+                                <button onclick="playSimulatedVideo()" class="w-16 h-16 rounded-full bg-gradient-to-tr from-indigo-600 to-sky-400 text-white flex items-center justify-center shadow-xl shadow-sky-500/30 group-hover:scale-110 transition duration-300 mb-4">
+                                    <i data-lucide="play" class="w-7 h-7 fill-current ml-0.5"></i>
+                                </button>
+                                <h2 class="font-display text-base sm:text-xl font-bold text-white max-w-xl">${data.video.title}</h2>
+                                <p class="text-xs text-slate-400 mt-1.5 font-mono">${data.author.name} • ${data.video.views} • ${data.video.duration}</p>
+
+                                <!-- Barre de progression -->
+                                <div class="absolute bottom-0 inset-x-0 bg-obsidian-950/90 px-4 py-2.5 flex items-center gap-3 border-t border-indigo-500/15">
+                                    <span class="text-[11px] font-mono text-sky-400">04:15</span>
+                                    <div class="flex-1 h-1.5 bg-obsidian-850 rounded-full overflow-hidden">
+                                        <div class="w-1/4 h-full bg-gradient-to-r from-indigo-500 to-sky-400 rounded-full"></div>
+                                    </div>
+                                    <span class="text-[11px] font-mono text-slate-400">${data.video.duration}</span>
+                                </div>
+                            </div>
+
+                            <!-- Barre d'actions auteur -->
+                            <div class="p-4 bg-obsidian-900 flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${data.author.gradient} flex items-center justify-center font-display font-bold text-white">
+                                        ${data.author.initials}
+                                    </div>
+                                    <div>
+                                        <div class="font-display font-bold text-sm text-white flex items-center gap-1.5">
+                                            ${data.author.name}
+                                            <i data-lucide="badge-check" class="w-4 h-4 text-sky-400"></i>
+                                        </div>
+                                        <div class="text-xs text-slate-400">${data.author.subs} abonnés • ${data.video.category}</div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-2">
+                                    <button onclick="selectVideoProfile('${data.id}', true)" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-500 hover:to-sky-400 text-white text-xs font-semibold flex items-center gap-1.5 transition shadow-lg shadow-indigo-600/25">
+                                        <i data-lucide="user-search" class="w-4 h-4"></i> Voir Infos Auteur & Vidéo
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Suggestions -->
+                        <div>
+                            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Autres vidéos & créateurs disponibles</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                ${Object.values(VIDEO_DATABASE).map(item => `
+                                    <div onclick="openVideoInBrowser('${item.id}')" class="p-3.5 rounded-2xl bg-obsidian-900/90 hover:bg-obsidian-850 border ${item.id === data.id ? 'border-sky-400/50' : 'border-indigo-500/15'} cursor-pointer transition group">
+                                        <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1.5">
+                                            <span class="text-sky-400">${item.author.name}</span>
+                                            <span>${item.video.duration}</span>
+                                        </div>
+                                        <h4 class="text-xs font-semibold text-slate-100 group-hover:text-sky-300 line-clamp-2 transition">${item.video.title}</h4>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (activeTab.type === 'ip_check') {
+                viewport.innerHTML = `
+                    ${vpnBanner}
+                    <div class="max-w-3xl mx-auto bg-slate-900 rounded-2xl p-6 border border-slate-800 space-y-5">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                            <div>
+                                <h2 class="text-lg font-bold text-white">Diagnostic de Confidentialité & Fuites Réseau</h2>
+                                <p class="text-xs text-slate-400 mt-0.5">Vérification en temps réel de votre empreinte numérique</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-mono ${state.vpnConnected ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-rose-500/15 text-rose-400 border border-rose-500/30'}">
+                                ${state.vpnConnected ? 'SCORE : 100/100 SÉCURISÉ' : 'SCORE : 35/100 EXPOSÉ'}
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+                                <div class="text-slate-400 mb-1">Adresse IPv4 Publique Détectée</div>
+                                <div class="font-mono text-base font-bold text-cyan-400">${state.vpnConnected ? state.selectedServer.ip : '88.164.45.219'}</div>
+                                <div class="text-[11px] text-slate-500 mt-1">Localisation : ${state.vpnConnected ? state.selectedServer.flag + ' ' + state.selectedServer.city : '🇫🇷 France (FAI Local)'}</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+                                <div class="text-slate-400 mb-1">Serveurs DNS & Fuite WebRTC</div>
+                                <div class="font-mono text-base font-bold ${state.vpnConnected ? 'text-emerald-400' : 'text-amber-400'}">${state.vpnConnected ? 'Aucune fuite (DNS Chiffré)' : 'DNS FAI Standard'}</div>
+                                <div class="text-[11px] text-slate-500 mt-1">Protocole : DNS-over-HTTPS (DoH)</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (activeTab.type === 'history') {
+                viewport.innerHTML = `
+                    <div class="max-w-3xl mx-auto bg-slate-900 rounded-2xl p-6 border border-slate-800">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-base font-bold text-white flex items-center gap-2">
+                                <i data-lucide="history" class="w-5 h-5 text-cyan-400"></i> Historique de Navigation de Session
+                            </h2>
+                            <button onclick="clearHistory()" class="text-xs px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 border border-rose-500/30 transition">Effacer tout</button>
+                        </div>
+                        <div class="space-y-2">
+                            ${state.history.length ? state.history.map(h => `
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs">
+                                    <div class="truncate pr-3">
+                                        <div class="font-semibold text-slate-200 truncate">${h.title}</div>
+                                        <div class="font-mono text-[11px] text-slate-500 truncate">${h.url}</div>
+                                    </div>
+                                    <span class="font-mono text-slate-400 shrink-0">${h.time}</span>
+                                </div>
+                            `).join('') : '<p class="text-xs text-slate-500">Aucun historique enregistré.</p>'}
+                        </div>
+                    </div>
+                `;
+            } else {
+                viewport.innerHTML = `
+                    ${vpnBanner}
+                    <div class="max-w-2xl mx-auto text-center py-10 space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center mx-auto text-cyan-400">
+                            <i data-lucide="compass" class="w-7 h-7"></i>
+                        </div>
+                        <h2 class="text-xl font-bold text-white">Navigation Privée ShieldNet</h2>
+                        <p class="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
+                            Votre requête <span class="font-mono text-cyan-300">${activeTab.url}</span> transite par un tunnel chiffré AES-256 sans conservation de journaux.
+                        </p>
+                        <div class="pt-2">
+                            <button onclick="loadPresetPage('video_demo')" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold transition">
+                                Ouvrir une vidéo de démonstration
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+            lucide.createIcons();
+        }
+
+        function openVideoInBrowser(profileKey) {
+            const activeTab = state.tabs.find(t => t.id === state.activeTabId);
+            const data = VIDEO_DATABASE[profileKey];
+            activeTab.url = data.url;
+            activeTab.title = data.video.title;
+            activeTab.type = 'video';
+            activeTab.profileKey = profileKey;
+            document.getElementById('url-input').value = data.url;
+            renderTabs();
+            renderViewport();
+            selectVideoProfile(profileKey, false);
+        }
+
+        function playSimulatedVideo() {
+            showToast('Lecture du flux vidéo sécurisé en cours...', 'cyan');
+        }
+
+        function clearHistory() {
+            state.history = [];
+            renderViewport();
+            showToast('Historique de navigation effacé', 'emerald');
+        }
+
+        // --- 6. LOGIQUE DU MODULE ANALYSEUR & INFOS VIDÉO / AUTEUR ---
+        function sendCurrentUrlToAnalyzer() {
+            const url = document.getElementById('url-input').value;
+            document.getElementById('video-query-input').value = url;
+            analyzeVideoInput(new Event('submit'));
+        }
+
+        function analyzeVideoInput(e) {
+            if (e) e.preventDefault();
+            const query = document.getElementById('video-query-input').value.trim();
+            if (!query) {
+                showToast('Veuillez saisir un lien vidéo ou le nom d’un auteur', 'amber');
+                return;
+            }
+
+            const qLower = query.toLowerCase();
+            if (qLower.includes('tech') || qLower.includes('llm') || qLower.includes('ia')) {
+                selectVideoProfile('tech_vision', true);
+            } else if (qLower.includes('atlas') || qLower.includes('cable') || qLower.includes('geo')) {
+                selectVideoProfile('docu_monde', true);
+            } else if (qLower.includes('cyber') || qLower.includes('vpn') || qLower.includes('zero-trust')) {
+                selectVideoProfile('cyber_fr', true);
+            } else {
+                // Génération dynamique d'une fiche auteur/vidéo personnalisée à partir du lien ou nom saisi
+                const cleanName = query.replace(/^https?:\/\/(www\.)?/, '').split('/')[0].split('?')[0] || 'Créateur Indépendant';
+                const customProfile = {
+                    id: 'custom_' + Date.now(),
+                    url: query.startsWith('http') ? query : `https://streamhub.tv/creator/${encodeURIComponent(query)}`,
+                    author: {
+                        name: query.startsWith('http') ? `Chaîne (${cleanName})` : query,
+                        initials: query.slice(0, 2).toUpperCase(),
+                        gradient: 'from-purple-500 to-pink-600',
+                        handle: `@${cleanName.replace(/[^a-zA-Z0-9]/g, '')} • ID: UC_Custom99`,
+                        country: 'International (Vérifié)',
+                        joined: 'Depuis 2022',
+                        bio: `Profil créateur extrait via l'analyseur OSINT ShieldNet pour la requête "${query}". Contenu vérifié et indexé.`,
+                        subs: '215 K',
+                        views: '14.2 M',
+                        freq: '1 / sem',
+                        contact: `contact@${cleanName.replace(/[^a-zA-Z0-9]/g, '').toLowerCase() || 'createur'}.com`,
+                        socials: ['Chaîne Principale', 'X / Twitter', 'Site Officiel']
+                    },
+                    video: {
+                        title: `Analyse détaillée : ${query}`,
+                        duration: '18:42',
+                        views: '45 890 vues',
+                        date: 'Aujourd’hui',
+                        category: 'Analyse & Découverte',
+                        summary: `Extraction automatique des métadonnées associées à "${query}". Le créateur publie régulièrement des analyses approfondies avec sources vérifiables.`,
+                        chapters: [
+                            { time: '00:00', label: 'Introduction et contexte du sujet' },
+                            { time: '05:30', label: 'Développement principal et démonstration' },
+                            { time: '14:10', label: 'Synthèse et perspectives' }
+                        ],
+                        tags: ['#Analyse', '#Créateur', '#Vidéo', '#OSINT', '#ShieldNet'],
+                        resources: [
+                            { title: 'Lien source analysé', url: query.startsWith('http') ? query : 'https://streamhub.tv' }
+                        ],
+                        formats: [
+                            { label: '1080p60', size: '240 Mo' },
+                            { label: '720p', size: '115 Mo' },
+                            { label: 'Audio M4A', size: '18 Mo' }
+                        ]
+                    }
+                };
+                renderVideoProfile(customProfile);
+                showToast('Métadonnées vidéo et infos auteur extraites !', 'emerald');
+            }
+        }
+
+        function selectVideoProfile(key, notify = true) {
+            const profile = VIDEO_DATABASE[key];
+            if (!profile) return;
+            state.currentVideoProfile = profile;
+            renderVideoProfile(profile);
+            if (notify) {
+                showToast(`Fiche chargée : ${profile.author.name}`, 'cyan');
+            }
+        }
+
+        function renderVideoProfile(data) {
+            // Auteur
+            const avatar = document.getElementById('author-avatar');
+            avatar.textContent = data.author.initials;
+            avatar.className = `w-12 h-12 rounded-2xl bg-gradient-to-br ${data.author.gradient} flex items-center justify-center font-bold text-lg text-white shadow-md shrink-0`;
+
+            document.getElementById('author-name').textContent = data.author.name;
+            document.getElementById('author-handle').textContent = data.author.handle;
+            document.getElementById('author-country').innerHTML = `<i data-lucide="map-pin" class="w-3 h-3 text-slate-500"></i> ${data.author.country}`;
+            document.getElementById('author-joined').textContent = data.author.joined;
+            document.getElementById('author-bio').textContent = data.author.bio;
+
+            document.getElementById('stat-subs').textContent = data.author.subs;
+            document.getElementById('stat-views').textContent = data.author.views;
+            document.getElementById('stat-freq').textContent = data.author.freq;
+
+            document.getElementById('author-contact').innerHTML = `<i data-lucide="mail" class="w-3.5 h-3.5"></i> ${data.author.contact}`;
+            document.getElementById('author-socials').innerHTML = data.author.socials.map(s => `
+                <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] text-slate-300">${s}</span>
+            `).join('');
+
+            // Vidéo
+            document.getElementById('video-title').textContent = data.video.title;
+            document.getElementById('video-duration').textContent = `⏱ ${data.video.duration}`;
+            document.getElementById('video-views').textContent = `👁 ${data.video.views}`;
+            document.getElementById('video-date').textContent = `📅 ${data.video.date}`;
+            document.getElementById('video-summary').textContent = data.video.summary;
+
+            // Chapitres
+            document.getElementById('video-chapters').innerHTML = data.video.chapters.map(ch => `
+                <button onclick="showToast('Saut au chapitre ${ch.time} : ${ch.label.replace(/'/g, "\\'")}', 'cyan')" class="w-full flex items-center gap-2 p-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-800/80 text-left transition group">
+                    <span class="font-mono text-[11px] text-cyan-400 bg-cyan-500/10 px-1.5 py-0.5 rounded shrink-0">${ch.time}</span>
+                    <span class="text-xs text-slate-300 group-hover:text-white truncate">${ch.label}</span>
+                </button>
+            `).join('');
+
+            // Tags
+            document.getElementById('video-tags').innerHTML = data.video.tags.map(tag => `
+                <button onclick="copyText('${tag}', 'Tag copié')" class="px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-indigo-300 border border-slate-800 text-[11px] font-mono transition">${tag}</button>
+            `).join('');
+
+            // Ressources
+            document.getElementById('video-resources').innerHTML = data.video.resources.map(res => `
+                <div class="flex items-center justify-between p-2 rounded-xl bg-slate-900 border border-slate-800 text-xs">
+                    <span class="text-slate-300 truncate pr-2">${res.title}</span>
+                    <button onclick="copyText('${res.url}', 'Lien ressource copié')" class="text-[11px] text-cyan-400 hover:underline shrink-0">Copier lien</button>
+                </div>
+            `).join('');
+
+            // Formats
+            document.getElementById('video-formats').innerHTML = data.video.formats.map(fmt => `
+                <div class="p-2 rounded-xl bg-slate-900 border border-slate-800">
+                    <div class="text-slate-200 font-semibold">${fmt.label}</div>
+                    <div class="text-[10px] text-slate-500 mt-0.5">${fmt.size}</div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function copyAuthorSummary() {
+            const d = state.currentVideoProfile;
+            const text = `Auteur : ${d.author.name} (${d.author.handle})\nAbonnés : ${d.author.subs} | Vues : ${d.author.views}\nContact : ${d.author.contact}\nVidéo : ${d.video.title}\nRésumé : ${d.video.summary}`;
+            copyText(text, 'Fiche complète de l’auteur copiée');
+        }
+
+        // --- 7. SAUVEGARDE LOCALE & EXPORTATION ---
+        function saveNotesLocally() {
+            const notes = document.getElementById('research-notes').value;
+            try {
+                localStorage.setItem('shieldnet_creator_notes', notes);
+                const ind = document.getElementById('save-indicator');
+                ind.textContent = 'Sauvegardé ✓';
+            } catch (err) {
+                console.warn('Stockage local indisponible', err);
+            }
+        }
+
+        function loadSavedNotes() {
+            try {
+                const saved = localStorage.getItem('shieldnet_creator_notes');
+                if (saved) {
+                    document.getElementById('research-notes').value = saved;
+                }
+            } catch (err) {
+                console.warn('Lecture stockage local indisponible', err);
+            }
+        }
+
+        function exportReport(format) {
+            const d = state.currentVideoProfile;
+            const notes = document.getElementById('research-notes').value;
+            let content = '';
+            let mime = 'text/plain;charset=utf-8';
+            let filename = `fiche_auteur_${d.author.name.replace(/\s+/g, '_').toLowerCase()}.${format}`;
+
+            if (format === 'json') {
+                mime = 'application/json;charset=utf-8';
+                content = JSON.stringify({
+                    exportDate: new Date().toISOString(),
+                    vpnNode: state.selectedServer.city,
+                    author: d.author,
+                    video: d.video,
+                    userNotes: notes
+                }, null, 2);
+            } else {
+                content = `=== RAPPORT D'ANALYSE VIDÉO & AUTEUR (SHIELDNET OS) ===\n` +
+                          `Date d'export : ${new Date().toLocaleString('fr-FR')}\n` +
+                          `Serveur VPN : ${state.selectedServer.city} (${state.selectedServer.ip})\n\n` +
+                          `--- INFORMATIONS SUR L'AUTEUR ---\n` +
+                          `Nom : ${d.author.name}\n` +
+                          `Identifiant : ${d.author.handle}\n` +
+                          `Pays : ${d.author.country} (${d.author.joined})\n` +
+                          `Abonnés : ${d.author.subs} | Vues totales : ${d.author.views} | Rythme : ${d.author.freq}\n` +
+                          `Contact : ${d.author.contact}\n` +
+                          `Bio : ${d.author.bio}\n\n` +
+                          `--- DÉTAILS DE LA VIDÉO ---\n` +
+                          `Titre : ${d.video.title}\n` +
+                          `Durée : ${d.video.duration} | Vues : ${d.video.views} | Date : ${d.video.date}\n` +
+                          `Résumé : ${d.video.summary}\n\n` +
+                          `--- NOTES PERSONNELLES ---\n` +
+                          `${notes || 'Aucune note saisie.'}\n`;
+            }
+
+            const blob = new Blob([content], { type: mime });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast(`Rapport exporté en ${format.toUpperCase()}`, 'emerald');
+        }
+
+        // --- 8. UTILITAIRES UI (CLIPBOARD, TOAST, MOBILE) ---
+        function copyText(text, successMsg = 'Copié dans le presse-papiers') {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg, 'cyan');
+            } catch (e) {
+                showToast('Impossible de copier automatiquement', 'rose');
+            }
+            document.body.removeChild(temp);
+        }
+
+        function notifyToggle(feature, enabled) {
+            showToast(`${feature} ${enabled ? 'activé' : 'désactivé'}`, enabled ? 'emerald' : 'amber');
+        }
+
+        function toggleAnalyzerMobile() {
+            const panel = document.getElementById('analyzer-panel');
+            panel.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const sidebar = document.getElementById('vpn-sidebar');
+            sidebar.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        function showToast(message, color = 'cyan') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const colorMap = {
+                cyan: 'border-cyan-500/40 bg-slate-900 text-cyan-200',
+                emerald: 'border-emerald-500/40 bg-slate-900 text-emerald-200',
+                rose: 'border-rose-500/40 bg-slate-900 text-rose-200',
+                amber: 'border-amber-500/40 bg-slate-900 text-amber-200'
+            };
+
+            toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-xl text-xs font-medium flex items-center gap-2 backdrop-blur-md transition-all duration-300 translate-y-2 opacity-0 ${colorMap[color] || colorMap.cyan}`;
+            toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-current"></span><span>${message}</span>`;
+            
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
 
             setTimeout(() => {
-                toast.classList.remove('translate-y-0', 'opacity-100');
-                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
             }, 3000);
         }
     </script>
